@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مطعم الملك</title>
-<meta name="claude:search" content="Ordering site for Al Malek restaurant (مطعم الملك), an eastern cooking and grill kitchen. Visitors pick dishes such as mansaf, mandi, kabsa, bukhari and mixed grills, fill a cart, and send the order as a ready WhatsApp message. Arabic, right to left, dark wine and brass design with a mansaf tray picture that spins. Restaurant menu and food ordering page.">
+<meta name="claude:search" content="Ordering site for Al Malek restaurant (مطعم الملك), an eastern cooking and grill kitchen. Visitors pick dishes such as mansaf, mandi, kabsa, bukhari and mixed grills, each with a picture that changes between meat and chicken, see the order laid out to scale on a table, and send it as a ready WhatsApp message. Arabic, right to left, dark wine and brass design with a mansaf tray that spins. Restaurant menu and food ordering page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300..700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
 .lead{margin:14px 0 0;max-width:52ch;color:var(--dim)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .primary{background:var(--saffron);color:var(--ink)} .primary:hover{background:#ffcb45}
-.ghost{border-color:var(--brass);color:var(--ivory)} .ghost:hover{background:rgba(217,164,65,.12)}
+.ghost{border-color:var(--brass);background:transparent;color:var(--ivory)} .ghost:hover{background:rgba(217,164,65,.12)}
 .facts{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:26px 0 0;padding:0;font-size:.92rem;color:var(--dim)}
 .facts li::before{content:"◆";color:var(--brass);font-size:.55em;margin-inline-end:10px;vertical-align:middle}
 .hero-tray{position:relative;margin:0;justify-self:center;width:100%;max-width:480px;text-align:center}
@@ -116,7 +116,10 @@ a{color:inherit} button,input,select,textarea{font:inherit}
 .cat h3{font-size:2rem;color:var(--saffron)}
 .cat-note{margin:0;color:var(--dim);font-size:.92rem}
 .dishes{list-style:none;margin:8px 0 0;padding:0}
-.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.dish{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.d-img{width:92px;height:92px;border-radius:50%;object-fit:cover;background:var(--wine-2);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.d-img.swap{animation:swap .4s ease}
+@keyframes swap{from{opacity:.15;transform:scale(.86) rotate(-14deg)}}
 .d-line{display:flex;align-items:baseline;gap:10px}
 .d-line h4{margin:0;font:600 1.12rem/1.6 var(--body)}
 .d-line .dots{flex:1;min-width:20px;border-bottom:2px dotted var(--line);transform:translateY(-5px)}
@@ -132,7 +135,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
 .d-act{display:flex;flex-direction:column;align-items:center;gap:4px}
 .add{min-width:86px;min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:var(--saffron);color:var(--ink);font-weight:700;cursor:pointer;transition:transform .15s}
 .add:hover{transform:translateY(-2px)} .add:active{transform:scale(.95)}
-.incart{font-size:.78rem;color:var(--brass);font-variant-numeric:tabular-nums}
+.incart{max-width:96px;font-size:.78rem;line-height:1.35;text-align:center;color:var(--brass);font-variant-numeric:tabular-nums}
 
 /* the order ticket: the one paper object on the page */
 .ticket{position:sticky;top:calc(var(--head-h) + 20px);max-height:calc(100vh - var(--head-h) - 40px);overflow:auto;padding:22px 20px 40px;border-radius:14px 14px 0 0;background:var(--ivory);color:var(--ink);color-scheme:light;
@@ -143,7 +146,8 @@ a{color:inherit} button,input,select,textarea{font:inherit}
 .t-sub{margin:0;color:#7a5b3a;font-size:.9rem}
 .empty{margin:14px 0 0;padding:16px;border:1.5px dashed #c9b48a;border-radius:12px;color:#7a5b3a;font-size:.93rem}
 .lines{list-style:none;margin:14px 0 0;padding:0}
-.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:12px 0;border-bottom:1.5px dashed #c9b48a}
+.lines li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:12px 0;border-bottom:1.5px dashed #c9b48a}
+.l-img{width:44px;height:44px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .lines li:first-child{border-top:1.5px dashed #c9b48a}
 .l-name{font-weight:600} .l-name small{display:block;font-weight:400;color:#7a5b3a;font-size:.9em}
 .step{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
@@ -151,7 +155,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
 .step button:hover{background:var(--ink);color:var(--ivory)}
 .step output{min-width:2.4ch;text-align:center;font-weight:700}
 .step .u{font-size:.82rem;color:#7a5b3a;min-width:3.2em}
-.l-price{grid-column:1/-1;color:#7a5b3a;font-size:.88rem;font-variant-numeric:tabular-nums}
+.l-price{grid-column:2/-1;color:#7a5b3a;font-size:.88rem;font-variant-numeric:tabular-nums}
 .t-total{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:12px;font-weight:600}
 .t-total span:last-child{font-weight:400;font-size:.9rem;color:#7a5b3a;text-align:end;font-variant-numeric:tabular-nums}
 .t-clear{margin-top:4px;padding:4px 0;border:0;background:none;color:#8a2d2d;font-size:.85rem;text-decoration:underline;cursor:pointer}
@@ -169,6 +173,8 @@ a{color:inherit} button,input,select,textarea{font:inherit}
 .seg input:focus-visible + span{outline:3px solid #b8860b;outline-offset:2px}
 .err{margin:12px 0 0;color:#a01f1f;font-size:.9rem;font-weight:600}
 .err:empty{display:none}
+.t-next{width:100%;margin-top:14px}
+.t-hint{margin:8px 0 0;font-size:.85rem;color:#7a5b3a;text-align:center}
 .wa{width:100%;margin-top:14px;background:var(--wa);color:#06260f;font-weight:700}
 .wa:hover{background:#3fe07c}
 .t-copy{width:100%;min-height:42px;margin-top:8px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
@@ -193,6 +199,8 @@ a{color:inherit} button,input,select,textarea{font:inherit}
   .bar .count{background:var(--ink);color:var(--saffron)}
 }
 @media (max-width:560px){
+  .dish{column-gap:12px}
+  .d-img{width:64px;height:64px}
   .d-line{flex-wrap:wrap;gap:0 10px}
   .d-line .dots{display:none}
   .d-line .how{flex-basis:100%}
@@ -202,9 +210,9 @@ a{color:inherit} button,input,select,textarea{font:inherit}
   <main>
     <div class="menu-head">
       <h2>القائمة</h2>
-      <p>اضغط «أضف» بجانب الصنف، ثم عدّل الكمية في سفرتك. السعر يؤكّده المطعم في محادثة واتساب.</p>
+      <p>اضغط «أضف» بجانب الصنف، ثم عدّل الكمية في سفرتك. قبل الإرسال ترى أطباقك على الطاولة بحجمها. السعر يؤكّده المطعم في محادثة واتساب.</p>
       <!-- DRAFT NOTE: delete this paragraph once the restaurant confirms units and prices. -->
-      <p class="draft">مسودة للمراجعة: أسماء الأصناف من صفحة المطعم على إنستغرام. طريقة البيع (بالشخص، بالكيلو، بالصحن) والأسعار بانتظار تأكيد المطعم.</p>
+      <p class="draft">مسودة للمراجعة: أسماء الأصناف من صفحة المطعم على إنستغرام. الصور توضيحية مرسومة بالحاسوب إلى أن تصل صور المطعم. طريقة البيع (بالشخص، بالكيلو، بالصحن) ومقاسات الصدور والصحون والأسعار بانتظار تأكيد المطعم.</p>
     </div>
 
     <nav class="cats" aria-label="أقسام القائمة">
@@ -221,19 +229,22 @@ a{color:inherit} button,input,select,textarea{font:inherit}
         data-name   the name written in the cart and in the WhatsApp message
         data-unit   person | kg | plate   (kg moves in steps of 0.5)
         data-price  a number per unit, or leave empty to show "price confirmed on WhatsApp"
-      A dish with choices (لحم / دجاج) has radio inputs; each radio may carry its own data-price.
+        data-img    the dish picture: a square, top-down photo where the tray or plate fills the frame
+      A dish with choices (لحم / دجاج) has radio inputs; each radio may carry its own data-price and data-img.
+      To use real photos, replace the files in img/dishes/ and keep the same file names.
     -->
     <section class="cat" id="manasef">
       <h3>المناسف</h3>
       <p class="cat-note">المنسف كما يجب أن يكون.</p>
       <ul class="dishes">
-        <li class="dish" data-id="mansaf" data-name="منسف عربي" data-unit="person" data-price="">
+        <li class="dish" data-id="mansaf" data-name="منسف عربي" data-unit="person" data-price="" data-img="img/dishes/mansaf-lamb.jpg">
+          <img class="d-img" src="img/dishes/mansaf-lamb.jpg" alt="منسف عربي" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>منسف عربي</h4><span class="dots"></span><span class="how">بالشخص</span></div>
             <p class="d-desc">أرز مفلفل مطبوخ بالسمن البلدي، مع لحم بلدي طري أو دجاج.</p>
             <div class="opts" role="radiogroup" aria-label="نوع المنسف">
-              <label><input type="radio" id="o-mansaf-lahm" name="o-mansaf" value="لحم" data-price="" checked><span>لحم</span></label>
-              <label><input type="radio" id="o-mansaf-djaj" name="o-mansaf" value="دجاج" data-price=""><span>دجاج</span></label>
+              <label><input type="radio" id="o-mansaf-lahm" data-img="img/dishes/mansaf-lamb.jpg" name="o-mansaf" value="لحم" data-price="" checked><span>لحم</span></label>
+              <label><input type="radio" id="o-mansaf-djaj" data-img="img/dishes/mansaf-chicken.jpg" name="o-mansaf" value="دجاج" data-price=""><span>دجاج</span></label>
             </div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
@@ -245,43 +256,48 @@ a{color:inherit} button,input,select,textarea{font:inherit}
       <h3>أرز وكبسة</h3>
       <p class="cat-note">وجبات عائلية متوفرة يومياً.</p>
       <ul class="dishes">
-        <li class="dish" data-id="freekeh" data-name="فريكة بالسمن العربي" data-unit="person" data-price="">
+        <li class="dish" data-id="freekeh" data-name="فريكة بالسمن العربي" data-unit="person" data-price="" data-img="img/dishes/freekeh-chicken.jpg">
+          <img class="d-img" src="img/dishes/freekeh-chicken.jpg" alt="فريكة بالسمن العربي" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>فريكة بالسمن العربي</h4><span class="dots"></span><span class="how">بالشخص</span></div>
             <div class="opts" role="radiogroup" aria-label="نوع الفريكة">
-              <label><input type="radio" id="o-freekeh-djaj" name="o-freekeh" value="دجاج" data-price="" checked><span>دجاج</span></label>
-              <label><input type="radio" id="o-freekeh-lahm" name="o-freekeh" value="لحم" data-price=""><span>لحم</span></label>
+              <label><input type="radio" id="o-freekeh-djaj" data-img="img/dishes/freekeh-chicken.jpg" name="o-freekeh" value="دجاج" data-price="" checked><span>دجاج</span></label>
+              <label><input type="radio" id="o-freekeh-lahm" data-img="img/dishes/freekeh-lamb.jpg" name="o-freekeh" value="لحم" data-price=""><span>لحم</span></label>
             </div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="mandi" data-name="مندي دجاج" data-unit="person" data-price="">
+        <li class="dish" data-id="mandi" data-name="مندي دجاج" data-unit="person" data-price="" data-img="img/dishes/mandi.jpg">
+          <img class="d-img" src="img/dishes/mandi.jpg" alt="مندي دجاج" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>مندي دجاج</h4><span class="dots"></span><span class="how">بالشخص</span></div>
             <p class="d-desc">دجاج طازج متبّل، وأرز مندي مفلفل بلمسة دخان.</p>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kabsa" data-name="كبسة" data-unit="person" data-price="">
+        <li class="dish" data-id="kabsa" data-name="كبسة" data-unit="person" data-price="" data-img="img/dishes/kabsa.jpg">
+          <img class="d-img" src="img/dishes/kabsa.jpg" alt="كبسة" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبسة</h4><span class="dots"></span><span class="how">بالشخص</span></div>
             <p class="d-desc">أرز كبسة بنكهة سعودية.</p>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kabsa-orange" data-name="كبسة بالبرتقال" data-unit="person" data-price="">
+        <li class="dish" data-id="kabsa-orange" data-name="كبسة بالبرتقال" data-unit="person" data-price="" data-img="img/dishes/kabsa-orange.jpg">
+          <img class="d-img" src="img/dishes/kabsa-orange.jpg" alt="كبسة بالبرتقال" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبسة بالبرتقال <span class="new">جديد</span></h4><span class="dots"></span><span class="how">بالشخص</span></div>
             <p class="d-desc">أصالة الكبسة مع انتعاش الحمضيات.</p>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="bukhari" data-name="بخاري سعودي" data-unit="person" data-price="">
+        <li class="dish" data-id="bukhari" data-name="بخاري سعودي" data-unit="person" data-price="" data-img="img/dishes/bukhari-lamb.jpg">
+          <img class="d-img" src="img/dishes/bukhari-lamb.jpg" alt="بخاري سعودي" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>بخاري سعودي</h4><span class="dots"></span><span class="how">بالشخص</span></div>
             <div class="opts" role="radiogroup" aria-label="نوع البخاري">
-              <label><input type="radio" id="o-bukhari-lahm" name="o-bukhari" value="لحم" data-price="" checked><span>لحم</span></label>
-              <label><input type="radio" id="o-bukhari-djaj" name="o-bukhari" value="دجاج" data-price=""><span>دجاج</span></label>
+              <label><input type="radio" id="o-bukhari-lahm" data-img="img/dishes/bukhari-lamb.jpg" name="o-bukhari" value="لحم" data-price="" checked><span>لحم</span></label>
+              <label><input type="radio" id="o-bukhari-djaj" data-img="img/dishes/bukhari-chicken.jpg" name="o-bukhari" value="دجاج" data-price=""><span>دجاج</span></label>
             </div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
@@ -292,26 +308,30 @@ a{color:inherit} button,input,select,textarea{font:inherit}
     <section class="cat" id="grills">
       <h3>المشاوي</h3>
       <ul class="dishes">
-        <li class="dish" data-id="mixed-grill" data-name="مشاوي مشكّلة" data-unit="kg" data-price="">
+        <li class="dish" data-id="mixed-grill" data-name="مشاوي مشكّلة" data-unit="kg" data-price="" data-img="img/dishes/mixed-grill.jpg">
+          <img class="d-img" src="img/dishes/mixed-grill.jpg" alt="مشاوي مشكّلة" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>مشاوي مشكّلة</h4><span class="dots"></span><span class="how">بالكيلو</span></div>
             <p class="d-desc">تشكيلة من الكباب والشيش.</p>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kebab" data-name="كباب" data-unit="kg" data-price="">
+        <li class="dish" data-id="kebab" data-name="كباب" data-unit="kg" data-price="" data-img="img/dishes/kebab.jpg">
+          <img class="d-img" src="img/dishes/kebab.jpg" alt="كباب" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كباب</h4><span class="dots"></span><span class="how">بالكيلو</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="shish" data-name="شيش" data-unit="kg" data-price="">
+        <li class="dish" data-id="shish" data-name="شيش" data-unit="kg" data-price="" data-img="img/dishes/shish.jpg">
+          <img class="d-img" src="img/dishes/shish.jpg" alt="شيش" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>شيش</h4><span class="dots"></span><span class="how">بالكيلو</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kibbeh-grilled" data-name="كبة مشوية" data-unit="plate" data-price="">
+        <li class="dish" data-id="kibbeh-grilled" data-name="كبة مشوية" data-unit="plate" data-price="" data-img="img/dishes/kibbeh-grilled.jpg">
+          <img class="d-img" src="img/dishes/kibbeh-grilled.jpg" alt="كبة مشوية" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبة مشوية</h4><span class="dots"></span><span class="how">بالصحن</span></div>
           </div>
@@ -323,20 +343,23 @@ a{color:inherit} button,input,select,textarea{font:inherit}
     <section class="cat" id="sides">
       <h3>كبة ومحاشي</h3>
       <ul class="dishes">
-        <li class="dish" data-id="kibbeh" data-name="كبة" data-unit="plate" data-price="">
+        <li class="dish" data-id="kibbeh" data-name="كبة" data-unit="plate" data-price="" data-img="img/dishes/kibbeh.jpg">
+          <img class="d-img" src="img/dishes/kibbeh.jpg" alt="كبة" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبة</h4><span class="dots"></span><span class="how">بالصحن</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="yabraq" data-name="يبرق" data-unit="plate" data-price="">
+        <li class="dish" data-id="yabraq" data-name="يبرق" data-unit="plate" data-price="" data-img="img/dishes/yabraq.jpg">
+          <img class="d-img" src="img/dishes/yabraq.jpg" alt="يبرق" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>يبرق</h4><span class="dots"></span><span class="how">بالصحن</span></div>
             <p class="d-desc">ورق عنب محشي باللحم والأرز.</p>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="yalanji" data-name="يالنجي" data-unit="plate" data-price="">
+        <li class="dish" data-id="yalanji" data-name="يالنجي" data-unit="plate" data-price="" data-img="img/dishes/yalanji.jpg">
+          <img class="d-img" src="img/dishes/yalanji.jpg" alt="يالنجي" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>يالنجي</h4><span class="dots"></span><span class="how">بالصحن</span></div>
             <p class="d-desc">ورق عنب بالزيت، محشي بالأرز والخضار.</p>
@@ -386,14 +409,8 @@ a{color:inherit} button,input,select,textarea{font:inherit}
     </form>
 
     <p id="err" class="err" role="alert"></p>
-    <a id="send" class="btn wa" href="https://wa.me/963939594269" target="_blank" rel="noopener">أرسل الطلب عبر واتساب</a>
-    <button id="copy" class="t-copy" type="button">انسخ نص الطلب</button>
-    <p id="sentNote" class="note" hidden>فُتح واتساب في نافذة جديدة. اضغط «إرسال» هناك ليصل الطلب إلى المطعم. إن لم يُفتح، انسخ نص الطلب وأرسله إلى الرقم أدناه.</p>
-    <p class="t-num">واتساب المطعم: <bdi dir="ltr">+963 939 594 269</bdi></p>
-    <details id="preview" class="preview">
-      <summary>معاينة نص الرسالة</summary>
-      <pre id="msg"></pre>
-    </details>
+    <button id="toTable" class="btn primary t-next" type="button">شاهد سفرتك على الطاولة</button>
+    <p class="t-hint">ترى أطباقك بحجمها على الطاولة، ثم تؤكّد وترسل الطلب عبر واتساب.</p>
   </aside>
 </div>
 
@@ -467,6 +484,73 @@ a{color:inherit} button,input,select,textarea{font:inherit}
   <p class="fine">الطلب من الموقع يفتح محادثة واتساب مع المطعم. لا يوجد دفع عبر الموقع.</p>
 </footer>
 
+<!-- ============ Review: the order on a table, then send ============ -->
+<style>
+body.review-open{overflow:hidden}
+.review{position:fixed;inset:0;z-index:80;overflow:auto;background:var(--wine)}
+.review-in{max-width:1120px;margin-inline:auto;padding:24px 20px 44px}
+.rv-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.rv-head h2{font-size:clamp(2rem,5vw,2.8rem);color:var(--saffron)}
+.rv-head p{margin:2px 0 0;color:var(--dim);max-width:58ch}
+.rv-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start;margin-top:20px}
+.tbl-fig{margin:0}
+.tbl{position:relative;width:100%;aspect-ratio:1.45;border-radius:16px;overflow:hidden;background:#5a3622 url(img/table.jpg) center/cover;box-shadow:0 0 0 5px #2b170d,0 24px 50px rgba(0,0,0,.55)}
+.ves{position:absolute;margin:0;aspect-ratio:1;animation:land .45s cubic-bezier(.2,.9,.3,1.15) backwards}
+.ves img{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 5px 14px rgba(0,0,0,.62)}
+.num{display:grid;place-items:center;min-width:24px;height:24px;padding-inline:5px;border-radius:999px;background:var(--ink);color:var(--ivory);font:700 .8rem/1 var(--body);box-shadow:0 0 0 2px var(--saffron);font-variant-numeric:tabular-nums}
+.ves .num{position:absolute;top:1%;inset-inline-start:1%}
+@keyframes land{from{opacity:0;transform:scale(1.22)}}
+.ref{position:absolute}
+.ref svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 7px rgba(0,0,0,.55))}
+.scale{position:absolute;left:3%;bottom:2.2%;height:8px;border:solid var(--ivory);border-width:0 2px 2px;color:var(--ivory);font-size:.74rem}
+.scale span{position:absolute;left:100%;bottom:-5px;margin-left:8px;white-space:nowrap;text-shadow:0 1px 3px #000}
+.tbl-fig figcaption{margin-top:12px;color:var(--dim);font-size:.86rem;max-width:70ch}
+.paper{padding:20px;border-radius:14px;background:var(--ivory);color:var(--ink);color-scheme:light}
+.paper h3{font-size:1.6rem}
+.legend{list-style:none;margin:8px 0 0;padding:0}
+.legend li{display:grid;grid-template-columns:auto 44px minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1.5px dashed #c9b48a}
+.legend img{width:44px;height:44px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.legend strong{display:block;font-weight:600}
+.legend small{display:block;color:#7a5b3a;font-size:.85rem}
+.assume{margin:10px 0 0;font-size:.8rem;color:#7a5b3a}
+.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:14px 0 0;font-size:.92rem}
+.who dt{color:#7a5b3a} .who dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:899px){.rv-grid{grid-template-columns:minmax(0,1fr);gap:20px}.review-in{padding:18px 16px 36px}}
+</style>
+<div id="review" class="review" role="dialog" aria-modal="true" aria-labelledby="reviewTitle" hidden>
+  <div class="review-in">
+    <div class="rv-head">
+      <div>
+        <h2 id="reviewTitle" tabindex="-1">سفرتك على الطاولة</h2>
+        <p>هكذا يبدو طلبك من الأعلى. قطر كل صدر أو صحن في الرسم يتبع الكمية التي اخترتها.</p>
+      </div>
+      <button id="backBtn" class="btn ghost" type="button">رجوع للتعديل</button>
+    </div>
+    <div class="rv-grid">
+      <figure class="tbl-fig">
+        <div id="table" class="tbl" role="img" aria-label="رسم من الأعلى لطاولة عليها أطباق الطلب"></div>
+        <figcaption id="tableNote"></figcaption>
+      </figure>
+      <div class="paper">
+        <h3>على الطاولة</h3>
+        <ol id="legend" class="legend"></ol>
+        <!-- DRAFT NOTE: delete once the restaurant confirms its tray and plate sizes (SERVING in the script). -->
+        <p class="assume">المقاسات تقديرية إلى أن يؤكّدها المطعم.</p>
+        <div class="t-total"><span>المجموع</span><span id="rvTotal"></span></div>
+        <dl id="who" class="who"></dl>
+        <a id="send" class="btn wa" href="https://wa.me/963939594269" target="_blank" rel="noopener">أكّد وأرسل الطلب عبر واتساب</a>
+        <button id="copy" class="t-copy" type="button">انسخ نص الطلب</button>
+        <p id="sentNote" class="note" hidden>فُتح واتساب في نافذة جديدة. اضغط «إرسال» هناك ليصل الطلب إلى المطعم. إن لم يُفتح، انسخ نص الطلب وأرسله إلى الرقم أدناه.</p>
+        <p class="t-num">واتساب المطعم: <bdi dir="ltr">+963 939 594 269</bdi></p>
+        <details id="preview" class="preview">
+          <summary>معاينة نص الرسالة</summary>
+          <pre id="msg"></pre>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+
 <button id="barBtn" class="bar" type="button"><span>راجع سفرتك وأرسل الطلب</span><span id="barCount" class="count">0</span></button>
 <div id="scrim" class="scrim" hidden></div>
 <p id="live" class="sr" aria-live="polite"></p>
@@ -501,6 +585,17 @@ a{color:inherit} button,input,select,textarea{font:inherit}
       label: q => few(q) ? "صحون" : "صحن",
       say: q => q === 1 ? "صحن واحد" : q === 2 ? "صحنان" : few(q) ? q + " صحون" : q + " صحناً" }
   };
+
+  /* ---------- Serving sizes: how an order looks on the table ----------
+     ASSUMED values. Replace them with the restaurant's real trays and plates.
+     Each tier is [diameter in cm, the largest quantity it holds]. A bigger
+     order is split over several trays of the largest size.                  */
+  const SERVING = {
+    person: { name: "صدر", tiers: [[30, 2], [40, 4], [50, 6], [60, 9], [70, 12]] },
+    kg:     { name: "صحن مشاوي", tiers: [[26, 0.5], [34, 1], [42, 2], [50, 3]] },
+    plate:  { name: "صحن", tiers: [[24, 1]] }
+  };
+  const REF_PLATE_CM = 26;   // the everyday dinner plate drawn on the table for comparison
 
   /* ---------- Helpers ---------- */
   const $ = (s, r) => (r || document).querySelector(s);
@@ -540,6 +635,15 @@ a{color:inherit} button,input,select,textarea{font:inherit}
       if (p !== null) return p;
     }
     return d.price;
+  }
+
+  function imgOf(key) {
+    const { d, opt } = parse(key);
+    if (opt) {
+      const inp = $$('input[type="radio"]', d.el).find(x => x.value === opt);
+      if (inp && inp.dataset.img) return inp.dataset.img;
+    }
+    return d.el.dataset.img || "";
   }
 
   /* ---------- Elements ---------- */
@@ -601,6 +705,8 @@ a{color:inherit} button,input,select,textarea{font:inherit}
     keys.forEach(key => {
       const { d, opt } = parse(key), q = cart[key], u = UNITS[d.unit], p = priceOf(key);
       const li = document.createElement("li");
+      const th = document.createElement("img"); th.className = "l-img"; th.src = imgOf(key); th.alt = ""; th.width = 44; th.height = 44;
+      li.appendChild(th);
       const name = document.createElement("div"); name.className = "l-name"; name.textContent = d.name;
       if (opt) { const s = document.createElement("small"); s.textContent = opt; name.appendChild(s); }
       const step = document.createElement("div"); step.className = "step";
@@ -655,7 +761,13 @@ a{color:inherit} button,input,select,textarea{font:inherit}
   });
   $("#menu").addEventListener("change", e => {
     const el = e.target.closest(".dish");
-    if (el && e.target.type === "radio") updateHow(dishes[el.dataset.id]);
+    if (!el || e.target.type !== "radio") return;
+    const d = dishes[el.dataset.id], im = $(".d-img", el);
+    updateHow(d);
+    if (im && e.target.dataset.img) {                       // meat or chicken: show its picture
+      im.src = e.target.dataset.img; im.alt = d.name + " " + e.target.value;
+      im.classList.remove("swap"); void im.offsetWidth; im.classList.add("swap");
+    }
   });
 
   /* ---------- Ticket: change quantities ---------- */
@@ -685,14 +797,122 @@ a{color:inherit} button,input,select,textarea{font:inherit}
   form.addEventListener("input", onForm);
   form.addEventListener("change", onForm);
 
+  /* ---------- Step 2: the order on a table, drawn to scale ---------- */
+  function problem() {
+    const f = formData();
+    if (!Object.keys(cart).length) return ["سفرتك فارغة. أضف صنفاً واحداً على الأقل.", null];
+    if (!f.name) return ["اكتب اسمك ليعرف المطعم صاحب الطلب.", fields.name];
+    if (f.mode !== "pickup" && !f.address) return ["اكتب عنوان التوصيل، أو اختر «استلام من المطعم».", fields.address];
+    return null;
+  }
+  /* which trays or plates a quantity needs: [{cm, part}] */
+  function vesselsFor(unit, q) {
+    const t = SERVING[unit].tiers, max = t[t.length - 1][1], st = UNITS[unit].step;
+    const n = Math.max(1, Math.ceil(q / max - 1e-9));
+    const units = Math.round(q / st), per = Math.floor(units / n), extra = units % n, out = [];
+    for (let i = 0; i < n; i++) {
+      const part = round1((per + (i < extra ? 1 : 0)) * st);
+      if (part <= 0) continue;
+      out.push({ cm: (t.find(x => x[1] >= part - 1e-9) || t[t.length - 1])[0], part });
+    }
+    return out;
+  }
+  function vesselText(unit, vs) {
+    const name = SERVING[unit].name;
+    if (vs.every(v => v.cm === vs[0].cm)) return (vs.length > 1 ? vs.length + " × " : "") + name + " " + vs[0].cm + " سم";
+    return vs.map(v => name + " " + v.cm + " سم").join(" + ");
+  }
+  /* rows of circles on a table of the wanted shape; all numbers are centimetres */
+  function layoutTable(items, aspect) {
+    const GAP = 6, M = 9;
+    const order = items.map((it, i) => i).sort((a, b) => items[b].cm - items[a].cm);
+    const sum = items.reduce((s, it) => s + it.cm + GAP, 0);
+    let best = null;
+    for (let W = items[order[0]].cm + 2 * M; W <= sum + 2 * M; W += 4) {
+      const rows = []; let row = [], w = 0;
+      order.forEach(i => {
+        const d = items[i].cm;
+        if (row.length && w + GAP + d > W - 2 * M) { rows.push(row); row = []; w = 0; }
+        w += (row.length ? GAP : 0) + d; row.push(i);
+      });
+      if (row.length) rows.push(row);
+      const Ht = rows.reduce((s, r) => s + items[r[0]].cm, 0) + GAP * (rows.length - 1) + 2 * M;
+      const score = Math.abs(Math.log((W / Ht) / aspect));
+      if (!best || score < best.score - 1e-6) best = { score, W, Ht, rows };
+    }
+    const rows = []; best.rows.forEach((r, i) => { if (i % 2) rows.unshift(r); else rows.push(r); });   // biggest row in the middle
+    let W = Math.max(best.W, aspect >= 1 ? 120 : 80), Ht = Math.max(best.Ht, aspect >= 1 ? 80 : 100);
+    if (W / Ht < aspect) W = Ht * aspect; else Ht = W / aspect;
+    const pos = []; let y = (Ht - (best.Ht - 2 * M)) / 2;
+    rows.forEach(r => {
+      const rh = items[r[0]].cm, rw = r.reduce((s, i) => s + items[i].cm, 0) + GAP * (r.length - 1);
+      let x = (W + rw) / 2;                                 // right to left
+      r.forEach(i => { const d = items[i].cm; pos[i] = { x: x - d / 2, y: y + rh / 2 }; x -= d + GAP; });
+      y += rh + GAP;
+    });
+    return { W, H: Ht, pos };
+  }
+  const REF_SVG = '<svg viewBox="0 0 44 28" aria-hidden="true"><circle cx="22" cy="14" r="13" fill="#f4f2ed"/><circle cx="22" cy="14" r="8.6" fill="#e9e6de"/>' +
+    '<g fill="#cfd2d6"><rect x="3.55" y="9.5" width=".9" height="14.5" rx=".45"/><rect x="2.5" y="4" width=".55" height="6" rx=".27"/><rect x="3.72" y="4" width=".55" height="6" rx=".27"/>' +
+    '<rect x="4.95" y="4" width=".55" height="6" rx=".27"/><rect x="2.5" y="9" width="3" height="1.4" rx=".6"/><ellipse cx="40" cy="7.6" rx="2.1" ry="3.4"/><rect x="39.55" y="10.4" width=".9" height="13.6" rx=".45"/></g></svg>';
+  const review = $("#review");
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  function openReview() {
+    const table = $("#table"), legend = $("#legend"), who = $("#who");
+    table.textContent = ""; legend.textContent = ""; who.textContent = "";
+    const items = [];
+    Object.keys(cart).forEach((key, k) => {
+      const { d, opt } = parse(key), q = cart[key], vs = vesselsFor(d.unit, q), src = imgOf(key);
+      const label = d.name + (opt ? " (" + opt + ")" : "");
+      vs.forEach(v => items.push({ cm: v.cm, src, n: k + 1, label }));
+      const li = mk("li"), im = mk("img"), tx = mk("div");
+      im.src = src; im.alt = ""; im.width = 44; im.height = 44;
+      tx.appendChild(mk("strong", "", label));
+      tx.appendChild(mk("small", "", vesselText(d.unit, vs) + " · " + UNITS[d.unit].say(q)));
+      li.appendChild(mk("span", "num", k + 1)); li.appendChild(im); li.appendChild(tx); legend.appendChild(li);
+    });
+    items.push({ cm: 44, ref: true });                      // the comparison plate with fork and spoon
+    const L = layoutTable(items, window.matchMedia("(max-width: 640px)").matches ? 0.82 : 1.45);
+    table.style.aspectRatio = (L.W / L.H).toFixed(4);
+    const pc = (v, of) => (v / of * 100).toFixed(3) + "%";
+    items.forEach((it, i) => {
+      const p = L.pos[i];
+      if (it.ref) {
+        const r = mk("div", "ref"); r.innerHTML = REF_SVG;
+        r.style.cssText = "left:" + pc(p.x - 22, L.W) + ";top:" + pc(p.y - 14, L.H) + ";width:" + pc(44, L.W);
+        table.appendChild(r); return;
+      }
+      const f = mk("figure", "ves"), im = mk("img");
+      im.src = it.src; im.alt = it.label;
+      f.style.cssText = "left:" + pc(p.x - it.cm / 2, L.W) + ";top:" + pc(p.y - it.cm / 2, L.H) + ";width:" + pc(it.cm, L.W) + ";animation-delay:" + (i * 70) + "ms";
+      f.appendChild(im); f.appendChild(mk("span", "num", it.n)); table.appendChild(f);
+    });
+    const sc = mk("div", "scale"); sc.style.width = pc(50, L.W); sc.appendChild(mk("span", "", "50 سم")); table.appendChild(sc);
+    $("#tableNote").textContent = "الطاولة في الرسم " + Math.round(L.W) + " × " + Math.round(L.H) + " سم. الصحن الأبيض مع الشوكة والملعقة للمقارنة: صحن طعام عادي قطره " + REF_PLATE_CM + " سم.";
+    $("#rvTotal").textContent = els.total.textContent;
+    const f = formData();
+    [["الاسم", f.name], ["الاستلام", f.mode === "pickup" ? "استلام من المطعم" : "توصيل"], ["العنوان", f.mode !== "pickup" ? f.address : ""], ["الموعد", f.when], ["ملاحظات", f.notes]]
+      .forEach(r => { if (r[1]) { who.appendChild(mk("dt", "", r[0])); who.appendChild(mk("dd", "", r[1])); } });
+    refreshLink(); els.sent.hidden = true;
+    review.hidden = false; document.body.classList.add("review-open"); review.scrollTop = 0;
+    $("#reviewTitle").focus({ preventScroll: true });
+  }
+  function closeReview() {
+    if (review.hidden) return;
+    review.hidden = true; document.body.classList.remove("review-open");
+    $("#toTable").focus({ preventScroll: true });
+  }
+  $("#toTable").addEventListener("click", () => {
+    const bad = problem();
+    if (bad) { els.err.textContent = bad[0]; if (bad[1]) bad[1].focus(); return; }
+    els.err.textContent = ""; openReview();
+  });
+  $("#backBtn").addEventListener("click", closeReview);
+
   /* ---------- Send: the link opens WhatsApp with the order typed in ---------- */
   els.send.addEventListener("click", e => {
-    const f = formData(); let bad = null;
-    if (!Object.keys(cart).length) bad = ["سفرتك فارغة. أضف صنفاً واحداً على الأقل.", null];
-    else if (!f.name) bad = ["اكتب اسمك ليعرف المطعم صاحب الطلب.", fields.name];
-    else if (f.mode !== "pickup" && !f.address) bad = ["اكتب عنوان التوصيل، أو اختر «استلام من المطعم».", fields.address];
-    if (bad) { e.preventDefault(); els.sent.hidden = true; els.err.textContent = bad[0]; if (bad[1]) bad[1].focus(); return; }
-    refreshLink(); els.err.textContent = ""; els.sent.hidden = false;
+    if (problem()) { e.preventDefault(); closeReview(); return; }
+    refreshLink(); els.sent.hidden = false;
   });
   els.copy.addEventListener("click", () => {
     const done = ok => {
@@ -716,7 +936,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
   $("#barBtn").addEventListener("click", openTicket);
   $("#closeTicket").addEventListener("click", closeTicket);
   els.scrim.addEventListener("click", closeTicket);
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeTicket(); });
+  document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (!review.hidden) closeReview(); else closeTicket(); });
   if (mq.addEventListener) mq.addEventListener("change", closeTicket);
 
   /* ---------- Occasions: a ready WhatsApp enquiry ---------- */
@@ -731,6 +951,9 @@ a{color:inherit} button,input,select,textarea{font:inherit}
   occForm.addEventListener("submit", e => e.preventDefault());
   occForm.addEventListener("input", occLink);
   occForm.addEventListener("change", occLink);
+
+  /* fetch the other meat / chicken pictures ahead, so switching is instant */
+  window.addEventListener("load", () => setTimeout(() => $$("input[data-img]").forEach(i => { new Image().src = i.dataset.img; }), 1200));
 
   /* ---------- Start ---------- */
   Object.values(dishes).forEach(updateHow);
