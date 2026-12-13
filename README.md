@@ -44,7 +44,7 @@ Everything is in `index.html`.
   - `data-id` – unique ASCII id. Keep it stable; saved carts use it.
   - `data-name` – the name shown in the cart and written in the WhatsApp message.
   - `data-unit` – `mansaf` (a tray for 4 to 10 people, or a single takeaway plate), `kg` (steps of 0.5),
-    `piece` or `meal`.
+    `bird` (a whole chicken), `piece` or `meal`.
   - `data-price` – a number per unit, or empty. Once every dish in a cart has a price, the
     total appears in the cart and in the message.
   - `data-price-meal` – mansaf only: the price of a single plate. `data-price` is then per person on a tray.

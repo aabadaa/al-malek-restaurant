@@ -248,9 +248,10 @@ a{color:inherit} button,input,select,textarea{font:inherit}
       Each dish is one <li class="dish">. Copy a block to add a dish.
         data-id     unique ASCII id (the cart is saved by this id, so keep it stable)
         data-name   the name written in the cart and in the WhatsApp message
-        data-unit   mansaf | kg | piece | meal
+        data-unit   mansaf | kg | bird | piece | meal
                     mansaf: a tray for 4 to 10 people, or a single takeaway plate (the choice is added by the script)
                     kg:     moves in steps of 0.5
+                    bird:   a whole chicken, no halves
         data-price  a number per unit, or leave empty to show "price confirmed on WhatsApp"
         data-price-meal  mansaf only: the price of one single plate (data-price is then per person on a tray)
         data-plate  piece only: how many pieces one plate holds on the table view
@@ -475,17 +476,17 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="grilled-chicken" data-name="فروج مشوي" data-unit="kg" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="grilled-chicken" data-name="فروج مشوي" data-unit="bird" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="فروج مشوي" width="92" height="92" loading="lazy">
           <div>
-            <div class="d-line"><h4>فروج مشوي</h4><span class="dots"></span><span class="how">بالكيلو</span></div>
+            <div class="d-line"><h4>فروج مشوي</h4><span class="dots"></span><span class="how">بالفروج</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="charcoal-chicken" data-name="على الفحم" data-unit="kg" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="charcoal-chicken" data-name="على الفحم" data-unit="bird" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="على الفحم" width="92" height="92" loading="lazy">
           <div>
-            <div class="d-line"><h4>على الفحم</h4><span class="dots"></span><span class="how">بالكيلو</span></div>
+            <div class="d-line"><h4>على الفحم</h4><span class="dots"></span><span class="how">بالفروج</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
@@ -733,6 +734,8 @@ body.review-open{overflow:hidden}
   const trays = count("صدر واحد", "صدران", "صدور", "صدراً");
   const UNITS = {
     kg: { step: 0.5, how: "بالكيلو", per: "للكيلو", label: () => "كغ", say: q => q + " كغ" },
+    bird: { step: 1, how: "بالفروج", per: "للفروج", label: q => few(q) ? "فراريج" : "فروج",
+      say: count("فروج واحد", "فروجان", "فراريج", "فروجاً") },
     piece: { step: 1, how: "بالحبة", per: "للحبة", label: q => few(q) ? "حبات" : "حبة",
       say: count("حبة واحدة", "حبتان", "حبات", "حبة") },
     meal: { step: 1, how: "بالوجبة", per: "للوجبة", label: q => few(q) ? "وجبات" : "وجبة",
@@ -747,7 +750,7 @@ body.review-open{overflow:hidden}
      ASSUMED diameters in cm. Replace them with the restaurant's real trays and plates. */
   const SERVING = {
     tray: [[4, 40], [6, 50], [8, 60], [10, 70]],             // [up to this many people, diameter]
-    single: 24, meal: 24, piece: 26,
+    single: 24, meal: 24, piece: 26, bird: 30,
     kg: 34, halfKg: 26                                       // one plate for each kilo, a smaller one for a half
   };
   const REF_PLATE_CM = 26;   // the everyday dinner plate drawn on the table for comparison
@@ -804,7 +807,7 @@ body.review-open{overflow:hidden}
     const [id, opt, serve] = k.split("|"), d = dishes[id], radios = d ? choices(d) : [], n = Number(serve);
     const known = d && (radios.length ? radios.some(x => x.value === opt) : !opt) &&
       (d.unit !== "mansaf" ? serve === undefined : serve === "single" || (Number.isInteger(n) && n >= PEOPLE.min && n <= PEOPLE.max));
-    if (!known || !(Number(cart[k]) > 0)) delete cart[k]; else cart[k] = Number(cart[k]);
+    if (!known || !(Number(cart[k]) > 0)) delete cart[k]; else { const st = UNITS[parse(k).unit].step; cart[k] = Math.ceil(Number(cart[k]) / st) * st; }
   });
 
   function parse(key) {
