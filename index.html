@@ -540,7 +540,7 @@ body.review-open{overflow:hidden}
         <dl id="who" class="who"></dl>
         <a id="send" class="btn wa" href="https://wa.me/963939594269" target="_blank" rel="noopener">أكّد وأرسل الطلب عبر واتساب</a>
         <button id="copy" class="t-copy" type="button">انسخ نص الطلب</button>
-        <p id="sentNote" class="note" hidden>فُتح واتساب في نافذة جديدة. اضغط «إرسال» هناك ليصل الطلب إلى المطعم. إن لم يُفتح، انسخ نص الطلب وأرسله إلى الرقم أدناه.</p>
+        <p id="sentNote" class="note" hidden>فُتح واتساب في نافذة جديدة. اضغط «إرسال» هناك ليصل الطلب إلى المطعم، وقد أُفرغت سفرتك. إن لم يُفتح، اضغط زر الإرسال مرة ثانية، أو انسخ نص الطلب وأرسله إلى الرقم أدناه.</p>
         <p class="t-num">واتساب المطعم: <bdi dir="ltr">+963 939 594 269</bdi></p>
         <details id="preview" class="preview">
           <summary>معاينة نص الرسالة</summary>
@@ -730,7 +730,7 @@ body.review-open{overflow:hidden}
     const p = priceOf(d.id + "|" + (o ? o.value : ""));
     $(".how", d.el).textContent = p === null ? u.how : money(p) + " " + u.per;
   }
-  function refresh() {
+  function refresh(keepMessage) {
     const n = renderLines();
     els.count.textContent = n; els.barCount.textContent = n;
     document.body.classList.toggle("has-items", n > 0);
@@ -741,7 +741,7 @@ body.review-open{overflow:hidden}
       pill.hidden = q === 0;
       pill.textContent = q ? "في سفرتك: " + UNITS[d.unit].say(q) : "";
     });
-    refreshLink();
+    if (!keepMessage) refreshLink();
     store.set(CONFIG.cartKey, cart);
   }
   const clearMsgs = () => { els.err.textContent = ""; els.sent.hidden = true; };
@@ -856,6 +856,8 @@ body.review-open{overflow:hidden}
     '<g fill="#cfd2d6"><rect x="3.55" y="9.5" width=".9" height="14.5" rx=".45"/><rect x="2.5" y="4" width=".55" height="6" rx=".27"/><rect x="3.72" y="4" width=".55" height="6" rx=".27"/>' +
     '<rect x="4.95" y="4" width=".55" height="6" rx=".27"/><rect x="2.5" y="9" width="3" height="1.4" rx=".6"/><ellipse cx="40" cy="7.6" rx="2.1" ry="3.4"/><rect x="39.55" y="10.4" width=".9" height="13.6" rx=".45"/></g></svg>';
   const review = $("#review");
+  let sent = false;                                         // this order went to WhatsApp and the cart was cleared
+  const setSent = v => { sent = v; $("#backBtn").textContent = v ? "رجوع إلى القائمة" : "رجوع للتعديل"; };
   const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   function openReview() {
     const table = $("#table"), legend = $("#legend"), who = $("#who");
@@ -893,13 +895,14 @@ body.review-open{overflow:hidden}
     const f = formData();
     [["الاسم", f.name], ["الاستلام", f.mode === "pickup" ? "استلام من المطعم" : "توصيل"], ["العنوان", f.mode !== "pickup" ? f.address : ""], ["الموعد", f.when], ["ملاحظات", f.notes]]
       .forEach(r => { if (r[1]) { who.appendChild(mk("dt", "", r[0])); who.appendChild(mk("dd", "", r[1])); } });
-    refreshLink(); els.sent.hidden = true;
+    setSent(false); refreshLink(); els.sent.hidden = true;
     review.hidden = false; document.body.classList.add("review-open"); review.scrollTop = 0;
     $("#reviewTitle").focus({ preventScroll: true });
   }
   function closeReview() {
     if (review.hidden) return;
     review.hidden = true; document.body.classList.remove("review-open");
+    if (sent) { setSent(false); clearMsgs(); refreshLink(); }
     $("#toTable").focus({ preventScroll: true });
   }
   $("#toTable").addEventListener("click", () => {
@@ -909,10 +912,15 @@ body.review-open{overflow:hidden}
   });
   $("#backBtn").addEventListener("click", closeReview);
 
-  /* ---------- Send: the link opens WhatsApp with the order typed in ---------- */
+  /* ---------- Send: the link opens WhatsApp with the order typed in ----------
+     The cart is cleared on send. The link and the message text keep the sent
+     order until this view is closed, so it can be sent or copied again if
+     WhatsApp did not open.                                                   */
   els.send.addEventListener("click", e => {
+    if (sent) return;
     if (problem()) { e.preventDefault(); closeReview(); return; }
     refreshLink(); els.sent.hidden = false;
+    cart = {}; setSent(true); refresh(true);
   });
   els.copy.addEventListener("click", () => {
     const done = ok => {

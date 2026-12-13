@@ -11,7 +11,8 @@ in the visitor's browser.
 2. **Cart (سفرتك)** – quantities, name, delivery or pickup, address, notes. Saved in `localStorage`.
 3. **Table view** – before sending, the order is drawn from above on a table. Tray and plate
    diameters follow the quantity, next to a normal dinner plate and a 50 cm scale bar.
-4. **Send** – a `https://wa.me/<number>?text=<order>` link opens WhatsApp with the order typed in.
+4. **Send** – a `https://wa.me/<number>?text=<order>` link opens WhatsApp with the order typed in. The cart is then
+   cleared; the sent message stays on screen until that view is closed, in case WhatsApp did not open.
 
 ## Files
 
