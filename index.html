@@ -132,6 +132,14 @@ a{color:inherit} button,input,select,textarea{font:inherit}
 .opts span{display:block;padding:3px 18px;border:1.5px solid var(--line);border-radius:999px;font-size:.92rem}
 .opts input:checked + span{background:var(--brass);border-color:var(--brass);color:var(--ink);font-weight:600}
 .opts input:focus-visible + span{outline:3px solid var(--saffron);outline-offset:2px}
+.serve{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px}
+.serve .opts{margin-top:0}
+.ppl{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.ppl[hidden]{display:none}
+.ppl button{width:40px;height:40px;border:1.5px solid var(--line);border-radius:50%;background:transparent;color:var(--ivory);font-size:1.15rem;line-height:1;cursor:pointer}
+.ppl button:hover:not(:disabled){border-color:var(--brass)}
+.ppl button:disabled{opacity:.35;cursor:default}
+.ppl output{min-width:5.4em;text-align:center;font-size:.95rem}
 .d-act{display:flex;flex-direction:column;align-items:center;gap:4px}
 .add{min-width:86px;min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:var(--saffron);color:var(--ink);font-weight:700;cursor:pointer;transition:transform .15s}
 .add:hover{transform:translateY(-2px)} .add:active{transform:scale(.95)}
@@ -204,6 +212,20 @@ a{color:inherit} button,input,select,textarea{font:inherit}
   .d-line{flex-wrap:wrap;gap:0 10px}
   .d-line .dots{display:none}
   .d-line .how{flex-basis:100%}
+  /* mansaf has more choices: they take the full width under the name */
+  .dish.more{row-gap:10px}
+  .dish.more>div:not(.d-act){display:contents}
+  .dish.more .d-img,.dish.more .d-line,.dish.more .d-act{grid-row:1}
+  .dish.more .d-line{grid-column:2}
+  .dish.more .d-act{grid-column:3}
+  .dish.more .opts,.dish.more .serve{grid-column:1/-1;margin-top:0}
+  .dish.more .serve{justify-content:space-between}
+  .dish.more .serve{gap:8px 6px}
+  .dish.more .serve .opts{gap:6px}
+  .dish.more .serve .opts span{padding-inline:11px}
+  .dish.more .ppl{gap:2px}
+  .dish.more .ppl button{width:38px;height:38px}
+  .dish.more .ppl output{min-width:4.4em;font-size:.92rem}
 }
 </style>
 <div class="shop wrap" id="menu">
@@ -211,8 +233,8 @@ a{color:inherit} button,input,select,textarea{font:inherit}
     <div class="menu-head">
       <h2>القائمة</h2>
       <p>اضغط «أضف» بجانب الصنف، ثم عدّل الكمية في سفرتك. قبل الإرسال ترى أطباقك على الطاولة بحجمها. السعر يؤكّده المطعم في محادثة واتساب.</p>
-      <!-- DRAFT NOTE: delete this paragraph once the restaurant confirms units and prices. -->
-      <p class="draft">مسودة للمراجعة: أسماء الأصناف من قائمة المطعم. الصور توضيحية مرسومة بالحاسوب، والتاج يعني أن صورة الصنف لم تجهز بعد. طريقة البيع (بالشخص، بالكيلو، بالصحن، بالفروج) ومقاسات الصدور والصحون والأسعار بانتظار تأكيد المطعم.</p>
+      <!-- DRAFT NOTE: delete this paragraph once the restaurant confirms sizes and prices. -->
+      <p class="draft">مسودة للمراجعة: أسماء الأصناف من قائمة المطعم. الصور توضيحية مرسومة بالحاسوب، والتاج يعني أن صورة الصنف لم تجهز بعد. مقاسات الصدور والصحون والأسعار بانتظار تأكيد المطعم.</p>
     </div>
 
     <nav class="cats" aria-label="أقسام القائمة">
@@ -226,8 +248,14 @@ a{color:inherit} button,input,select,textarea{font:inherit}
       Each dish is one <li class="dish">. Copy a block to add a dish.
         data-id     unique ASCII id (the cart is saved by this id, so keep it stable)
         data-name   the name written in the cart and in the WhatsApp message
-        data-unit   person | kg | plate | bird   (kg moves in steps of 0.5)
+        data-unit   mansaf | kg | piece | meal
+                    mansaf: a tray for 4 to 10 people, or a single takeaway plate (the choice is added by the script)
+                    kg:     moves in steps of 0.5
         data-price  a number per unit, or leave empty to show "price confirmed on WhatsApp"
+        data-price-meal  mansaf only: the price of one single plate (data-price is then per person on a tray)
+        data-plate  piece only: how many pieces one plate holds on the table view
+        data-from   piece only: the angle where the first piece starts in the picture, so a plate can show fewer pieces
+        data-spots  piece only, for round pieces: the centre of each piece in the picture, in % (instead of data-from)
         data-img    the dish picture: a square, top-down photo where the tray or plate fills the frame
       A dish with choices (لحم / دجاج) has radio inputs; each radio may carry its own data-price and data-img.
       A dish without a picture yet uses img/dishes/soon.svg.
@@ -235,9 +263,9 @@ a{color:inherit} button,input,select,textarea{font:inherit}
     -->
     <section class="cat" id="manasef">
       <h3>المناسف</h3>
-      <p class="cat-note">كل الأصناف باللحم أو بالدجاج.</p>
+      <p class="cat-note">باللحم أو بالدجاج. صدر من 4 إلى 10 أشخاص، أو وجبة فردية في صحن سفري.</p>
       <ul class="dishes">
-        <li class="dish" data-id="freekeh" data-name="فريكة" data-unit="person" data-price="" data-img="img/dishes/freekeh-lamb.jpg">
+        <li class="dish" data-id="freekeh" data-name="فريكة" data-unit="mansaf" data-price="" data-img="img/dishes/freekeh-lamb.jpg">
           <img class="d-img" src="img/dishes/freekeh-lamb.jpg" alt="فريكة" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>فريكة</h4><span class="dots"></span><span class="how">بالشخص</span></div>
@@ -248,7 +276,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kabsa" data-name="كبسة" data-unit="person" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="kabsa" data-name="كبسة" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="كبسة" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبسة</h4><span class="dots"></span><span class="how">بالشخص</span></div>
@@ -259,7 +287,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="biryani" data-name="برياني" data-unit="person" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="biryani" data-name="برياني" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="برياني" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>برياني</h4><span class="dots"></span><span class="how">بالشخص</span></div>
@@ -270,7 +298,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="mandi" data-name="مندي" data-unit="person" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="mandi" data-name="مندي" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="مندي" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>مندي</h4><span class="dots"></span><span class="how">بالشخص</span></div>
@@ -281,7 +309,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="mansaf-jordanian" data-name="منسف أردني" data-unit="person" data-price="" data-img="img/dishes/mansaf-lamb.jpg">
+        <li class="dish" data-id="mansaf-jordanian" data-name="منسف أردني" data-unit="mansaf" data-price="" data-img="img/dishes/mansaf-lamb.jpg">
           <img class="d-img" src="img/dishes/mansaf-lamb.jpg" alt="منسف أردني" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>منسف أردني</h4><span class="dots"></span><span class="how">بالشخص</span></div>
@@ -292,7 +320,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kabsa-saudi" data-name="كبسة سعودي" data-unit="person" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="kabsa-saudi" data-name="كبسة سعودي" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="كبسة سعودي" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبسة سعودي</h4><span class="dots"></span><span class="how">بالشخص</span></div>
@@ -303,7 +331,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="bukhari" data-name="بخاري سعودي" data-unit="person" data-price="" data-img="img/dishes/bukhari-lamb.jpg">
+        <li class="dish" data-id="bukhari" data-name="بخاري سعودي" data-unit="mansaf" data-price="" data-img="img/dishes/bukhari-lamb.jpg">
           <img class="d-img" src="img/dishes/bukhari-lamb.jpg" alt="بخاري سعودي" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>بخاري سعودي</h4><span class="dots"></span><span class="how">بالشخص</span></div>
@@ -314,7 +342,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="madhbi" data-name="مظبي عماني" data-unit="person" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="madhbi" data-name="مظبي عماني" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="مظبي عماني" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>مظبي عماني</h4><span class="dots"></span><span class="how">بالشخص</span></div>
@@ -325,7 +353,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="zurbian" data-name="زريبيان يمني" data-unit="person" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="zurbian" data-name="زريبيان يمني" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="زريبيان يمني" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>زريبيان يمني</h4><span class="dots"></span><span class="how">بالشخص</span></div>
@@ -336,7 +364,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="madghout" data-name="مضغوط" data-unit="person" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="madghout" data-name="مضغوط" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="مضغوط" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>مضغوط</h4><span class="dots"></span><span class="how">بالشخص</span></div>
@@ -347,7 +375,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="mansaf-indian" data-name="منسف هندي" data-unit="person" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="mansaf-indian" data-name="منسف هندي" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="منسف هندي" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>منسف هندي</h4><span class="dots"></span><span class="how">بالشخص</span></div>
@@ -364,52 +392,52 @@ a{color:inherit} button,input,select,textarea{font:inherit}
     <section class="cat" id="kibbeh">
       <h3>الكبة</h3>
       <ul class="dishes">
-        <li class="dish" data-id="kibbeh-fried" data-name="كبة مقلية" data-unit="plate" data-price="" data-img="img/dishes/kibbeh.jpg">
+        <li class="dish" data-id="kibbeh-fried" data-name="كبة مقلية" data-unit="piece" data-plate="6" data-from="71.5" data-price="" data-img="img/dishes/kibbeh.jpg">
           <img class="d-img" src="img/dishes/kibbeh.jpg" alt="كبة مقلية" width="92" height="92" loading="lazy">
           <div>
-            <div class="d-line"><h4>كبة مقلية</h4><span class="dots"></span><span class="how">بالصحن</span></div>
+            <div class="d-line"><h4>كبة مقلية</h4><span class="dots"></span><span class="how">بالحبة</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kibbeh-grilled" data-name="كبة مشوية" data-unit="plate" data-price="" data-img="img/dishes/kibbeh-grilled.jpg">
+        <li class="dish" data-id="kibbeh-grilled" data-name="كبة مشوية" data-unit="piece" data-plate="4" data-spots="66.2 33.8,34.7 34.6,34.2 65.4,66.6 66" data-price="" data-img="img/dishes/kibbeh-grilled.jpg">
           <img class="d-img" src="img/dishes/kibbeh-grilled.jpg" alt="كبة مشوية" width="92" height="92" loading="lazy">
           <div>
-            <div class="d-line"><h4>كبة مشوية</h4><span class="dots"></span><span class="how">بالصحن</span></div>
+            <div class="d-line"><h4>كبة مشوية</h4><span class="dots"></span><span class="how">بالحبة</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kibbeh-labanieh" data-name="كبة لبنية" data-unit="plate" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="kibbeh-labanieh" data-name="كبة لبنية" data-unit="piece" data-plate="6" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="كبة لبنية" width="92" height="92" loading="lazy">
           <div>
-            <div class="d-line"><h4>كبة لبنية</h4><span class="dots"></span><span class="how">بالصحن</span></div>
+            <div class="d-line"><h4>كبة لبنية</h4><span class="dots"></span><span class="how">بالحبة</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kibbeh-mabroumeh" data-name="كبة مبرومة" data-unit="plate" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="kibbeh-mabroumeh" data-name="كبة مبرومة" data-unit="meal" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="كبة مبرومة" width="92" height="92" loading="lazy">
           <div>
-            <div class="d-line"><h4>كبة مبرومة</h4><span class="dots"></span><span class="how">بالصحن</span></div>
+            <div class="d-line"><h4>كبة مبرومة</h4><span class="dots"></span><span class="how">بالوجبة</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kibbeh-tray" data-name="كبة بالصينية" data-unit="plate" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="kibbeh-tray" data-name="كبة بالصينية" data-unit="meal" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="كبة بالصينية" width="92" height="92" loading="lazy">
           <div>
-            <div class="d-line"><h4>كبة بالصينية</h4><span class="dots"></span><span class="how">بالصحن</span></div>
+            <div class="d-line"><h4>كبة بالصينية</h4><span class="dots"></span><span class="how">بالوجبة</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kibbeh-saj" data-name="كبة صاجية" data-unit="plate" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="kibbeh-saj" data-name="كبة صاجية" data-unit="meal" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="كبة صاجية" width="92" height="92" loading="lazy">
           <div>
-            <div class="d-line"><h4>كبة صاجية</h4><span class="dots"></span><span class="how">بالصحن</span></div>
+            <div class="d-line"><h4>كبة صاجية</h4><span class="dots"></span><span class="how">بالوجبة</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kibbeh-raw" data-name="كبة نية" data-unit="plate" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="kibbeh-raw" data-name="كبة نية" data-unit="meal" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="كبة نية" width="92" height="92" loading="lazy">
           <div>
-            <div class="d-line"><h4>كبة نية</h4><span class="dots"></span><span class="how">بالصحن</span></div>
+            <div class="d-line"><h4>كبة نية</h4><span class="dots"></span><span class="how">بالوجبة</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
@@ -447,17 +475,17 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="grilled-chicken" data-name="فروج مشوي" data-unit="bird" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="grilled-chicken" data-name="فروج مشوي" data-unit="kg" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="فروج مشوي" width="92" height="92" loading="lazy">
           <div>
-            <div class="d-line"><h4>فروج مشوي</h4><span class="dots"></span><span class="how">بالفروج</span></div>
+            <div class="d-line"><h4>فروج مشوي</h4><span class="dots"></span><span class="how">بالكيلو</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="charcoal-chicken" data-name="على الفحم" data-unit="bird" data-price="" data-img="img/dishes/soon.svg">
+        <li class="dish" data-id="charcoal-chicken" data-name="على الفحم" data-unit="kg" data-price="" data-img="img/dishes/soon.svg">
           <img class="d-img" src="img/dishes/soon.svg" alt="على الفحم" width="92" height="92" loading="lazy">
           <div>
-            <div class="d-line"><h4>على الفحم</h4><span class="dots"></span><span class="how">بالفروج</span></div>
+            <div class="d-line"><h4>على الفحم</h4><span class="dots"></span><span class="how">بالكيلو</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
@@ -613,8 +641,15 @@ body.review-open{overflow:hidden}
 .tbl{position:relative;width:100%;aspect-ratio:1.45;border-radius:16px;overflow:hidden;background:#5a3622 url(img/table.jpg) center/cover;box-shadow:0 0 0 5px #2b170d,0 24px 50px rgba(0,0,0,.55)}
 .ves{position:absolute;margin:0;aspect-ratio:1;animation:land .45s cubic-bezier(.2,.9,.3,1.15) backwards}
 .ves img{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 5px 14px rgba(0,0,0,.62)}
-.num{display:grid;place-items:center;min-width:24px;height:24px;padding-inline:5px;border-radius:999px;background:var(--ink);color:var(--ivory);font:700 .8rem/1 var(--body);box-shadow:0 0 0 2px var(--saffron);font-variant-numeric:tabular-nums}
-.ves .num{position:absolute;top:1%;inset-inline-start:1%}
+.ves{container-type:inline-size;transition:opacity .2s}
+.ves .plate{border-radius:50%;background:radial-gradient(closest-side,#f6f5f3 78%,#ebe9e6 79%,#f3f2f0);box-shadow:0 5px 14px rgba(0,0,0,.62)}
+.ves .plate img{box-shadow:none}
+.tag{position:absolute;left:50%;bottom:-11px;max-width:calc(100% + 10px);padding:1px 8px;border-radius:999px;background:var(--ink);color:var(--ivory);font:600 .7rem/1.6 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateX(-50%);box-shadow:0 0 0 1px var(--brass)}
+@container (max-width:71px){.tag{max-width:calc(100% + 14px);padding:0 5px;font-size:.62rem}}
+@container (max-width:54px){.tag{display:none}}
+.tbl.pick .ves{opacity:.28}
+.tbl.pick .ves.on{opacity:1}
+.tbl.pick .ves.on img{outline:3px solid var(--saffron);outline-offset:2px}
 @keyframes land{from{opacity:0;transform:scale(1.22)}}
 .ref{position:absolute}
 .ref svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 7px rgba(0,0,0,.55))}
@@ -624,7 +659,10 @@ body.review-open{overflow:hidden}
 .paper{padding:20px;border-radius:14px;background:var(--ivory);color:var(--ink);color-scheme:light}
 .paper h3{font-size:1.6rem}
 .legend{list-style:none;margin:8px 0 0;padding:0}
-.legend li{display:grid;grid-template-columns:auto 44px minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1.5px dashed #c9b48a}
+.legend li{border-bottom:1.5px dashed #c9b48a}
+.legend button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:9px 6px;border:0;border-radius:10px;background:none;color:inherit;text-align:start;cursor:pointer}
+.legend button:hover{background:#efe2c4}
+.legend button[aria-pressed=true]{background:#ecd9ab}
 .legend img{width:44px;height:44px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .legend strong{display:block;font-weight:600}
 .legend small{display:block;color:#7a5b3a;font-size:.85rem}
@@ -638,7 +676,7 @@ body.review-open{overflow:hidden}
     <div class="rv-head">
       <div>
         <h2 id="reviewTitle" tabindex="-1">سفرتك على الطاولة</h2>
-        <p>هكذا يبدو طلبك من الأعلى. قطر كل صدر أو صحن في الرسم يتبع الكمية التي اخترتها.</p>
+        <p>هكذا يبدو طلبك من الأعلى. كل صدر وكل صحن طلبته مرسوم على الطاولة بحجمه.</p>
       </div>
       <button id="backBtn" class="btn ghost" type="button">رجوع للتعديل</button>
     </div>
@@ -684,36 +722,33 @@ body.review-open{overflow:hidden}
   const CONFIG = {
     whatsapp: "963939594269",    // restaurant WhatsApp: country code + number, digits only
     currency: "ل.س",             // shown after prices
-    cartKey: "almalek.cart.v1",  // localStorage keys (keep them, saved carts depend on them)
+    cartKey: "almalek.cart.v2",  // localStorage keys (change the cart one when the units of dishes change)
     formKey: "almalek.form.v1"
   };
 
   /* ---------- Units: how a dish is counted ---------- */
   const few = q => q >= 3 && q <= 10;
+  const count = (one, two, many, acc) => q => q === 1 ? one : q === 2 ? two : q + " " + (few(q) ? many : acc);
+  const PEOPLE = { min: 4, max: 10 };                        // a mansaf tray serves from 4 to 10 people
+  const trays = count("صدر واحد", "صدران", "صدور", "صدراً");
   const UNITS = {
-    person: { step: 1, how: "بالشخص", per: "للشخص",
-      label: q => few(q) ? "أشخاص" : "شخص",
-      say: q => q === 1 ? "لشخص واحد" : q === 2 ? "لشخصين" : few(q) ? "لـ " + q + " أشخاص" : "لـ " + q + " شخصاً" },
-    kg: { step: 0.5, how: "بالكيلو", per: "للكيلو",
-      label: () => "كغ",
-      say: q => q + " كغ" },
-    plate: { step: 1, how: "بالصحن", per: "للصحن",
-      label: q => few(q) ? "صحون" : "صحن",
-      say: q => q === 1 ? "صحن واحد" : q === 2 ? "صحنان" : few(q) ? q + " صحون" : q + " صحناً" },
-    bird: { step: 1, how: "بالفروج", per: "للفروج",
-      label: q => few(q) ? "فراريج" : "فروج",
-      say: q => q === 1 ? "فروج واحد" : q === 2 ? "فروجان" : few(q) ? q + " فراريج" : q + " فروجاً" }
+    kg: { step: 0.5, how: "بالكيلو", per: "للكيلو", label: () => "كغ", say: q => q + " كغ" },
+    piece: { step: 1, how: "بالحبة", per: "للحبة", label: q => few(q) ? "حبات" : "حبة",
+      say: count("حبة واحدة", "حبتان", "حبات", "حبة") },
+    meal: { step: 1, how: "بالوجبة", per: "للوجبة", label: q => few(q) ? "وجبات" : "وجبة",
+      say: count("وجبة واحدة", "وجبتان", "وجبات", "وجبة") },
+    single: { step: 1, how: "وجبة فردية", per: "للوجبة", label: q => few(q) ? "وجبات" : "وجبة",
+      say: count("وجبة فردية واحدة", "وجبتان فرديتان", "وجبات فردية", "وجبة فردية") },
+    tray: { step: 1, how: "بالشخص", per: "للشخص", label: q => few(q) ? "صدور" : "صدر",
+      say: (q, people) => q === 1 ? "صدر لـ " + people + " أشخاص" : trays(q) + "، كل صدر لـ " + people + " أشخاص" }
   };
 
   /* ---------- Serving sizes: how an order looks on the table ----------
-     ASSUMED values. Replace them with the restaurant's real trays and plates.
-     Each tier is [diameter in cm, the largest quantity it holds]. A bigger
-     order is split over several trays of the largest size.                  */
+     ASSUMED diameters in cm. Replace them with the restaurant's real trays and plates. */
   const SERVING = {
-    person: { name: "صدر", tiers: [[30, 2], [40, 4], [50, 6], [60, 9], [70, 12]] },
-    kg:     { name: "صحن مشاوي", tiers: [[26, 0.5], [34, 1], [42, 2], [50, 3]] },
-    plate:  { name: "صحن", tiers: [[24, 1]] },
-    bird:   { name: "صحن فروج", tiers: [[30, 1], [40, 2], [50, 4]] }
+    tray: [[4, 40], [6, 50], [8, 60], [10, 70]],             // [up to this many people, diameter]
+    single: 24, meal: 24, piece: 26,
+    kg: 34, halfKg: 26                                       // one plate for each kilo, a smaller one for a half
   };
   const REF_PLATE_CM = 26;   // the everyday dinner plate drawn on the table for comparison
 
@@ -733,37 +768,66 @@ body.review-open{overflow:hidden}
   $$(".dish").forEach(el => {
     dishes[el.dataset.id] = {
       el, id: el.dataset.id, name: el.dataset.name,
-      unit: UNITS[el.dataset.unit] ? el.dataset.unit : "plate",
-      price: num(el.dataset.price)
+      unit: el.dataset.unit === "mansaf" || UNITS[el.dataset.unit] ? el.dataset.unit : "meal"
     };
   });
 
-  /* ---------- Cart state: { "dishId|option": quantity } ---------- */
+  /* ---------- Mansaf: a tray for 4 to 10 people, or single takeaway plates ---------- */
+  Object.values(dishes).filter(d => d.unit === "mansaf").forEach(d => {
+    d.people = PEOPLE.min;
+    const box = document.createElement("div"); box.className = "serve";
+    box.innerHTML = '<div class="opts" role="radiogroup">' +
+      '<label><input type="radio" value="tray" checked><span>صدر</span></label>' +
+      '<label><input type="radio" value="single"><span>وجبة فردية</span></label></div>' +
+      '<div class="ppl" role="group"><button type="button" data-ppl="1">+</button><output></output><button type="button" data-ppl="-1">−</button></div>';
+    $$("input", box).forEach(i => { i.name = "s-" + d.id; i.id = "s-" + d.id + "-" + i.value; });
+    $(".opts", box).setAttribute("aria-label", "طريقة تقديم " + d.name);
+    $(".ppl", box).setAttribute("aria-label", "عدد الأشخاص على صدر " + d.name);
+    $('[data-ppl="1"]', box).setAttribute("aria-label", "زِد عدد الأشخاص");
+    $('[data-ppl="-1"]', box).setAttribute("aria-label", "أنقص عدد الأشخاص");
+    $(".opts", d.el).after(box); d.el.classList.add("more");
+  });
+  const choices = d => $$('input[name^="o-"]', d.el);        // the meat or chicken radios
+  /* the cart key for what the dish is set to now */
+  function keyOf(d) {
+    const o = choices(d).find(x => x.checked), opt = o ? o.value : "";
+    if (d.unit !== "mansaf") return d.id + "|" + opt;
+    return d.id + "|" + opt + "|" + ($('input[name^="s-"]:checked', d.el).value === "single" ? "single" : d.people);
+  }
+
+  /* ---------- Cart state: { "dishId|option": quantity } ----------
+     Mansaf keys have a third part: the people on the tray, or "single". */
   let cart = store.get(CONFIG.cartKey, {});
   if (!cart || typeof cart !== "object" || Array.isArray(cart)) cart = {};
   Object.keys(cart).forEach(k => {
-    const id = k.split("|")[0], opt = k.slice(id.length + 1);
     /* drop dishes and choices that are no longer on the menu */
-    const radios = dishes[id] ? $$('input[type="radio"]', dishes[id].el) : [];
-    const known = dishes[id] && (radios.length ? radios.some(x => x.value === opt) : !opt);
+    const [id, opt, serve] = k.split("|"), d = dishes[id], radios = d ? choices(d) : [], n = Number(serve);
+    const known = d && (radios.length ? radios.some(x => x.value === opt) : !opt) &&
+      (d.unit !== "mansaf" ? serve === undefined : serve === "single" || (Number.isInteger(n) && n >= PEOPLE.min && n <= PEOPLE.max));
     if (!known || !(Number(cart[k]) > 0)) delete cart[k]; else cart[k] = Number(cart[k]);
   });
 
-  const parse = key => { const i = key.indexOf("|"); return { d: dishes[key.slice(0, i)], opt: key.slice(i + 1) }; };
+  function parse(key) {
+    const [id, opt, serve] = key.split("|"), d = dishes[id];
+    const unit = d.unit !== "mansaf" ? d.unit : serve === "single" ? "single" : "tray";
+    return { d, opt, unit, people: unit === "tray" ? Number(serve) : 0 };
+  }
+  const say = key => { const l = parse(key); return UNITS[l.unit].say(cart[key], l.people); };
+  /* the price of one: a kilo, a piece, a meal, or one person on a tray */
+  function unitPrice(key) {
+    const { d, opt, unit } = parse(key), f = unit === "single" ? "priceMeal" : "price";
+    const inp = choices(d).find(x => x.value === opt), p = inp ? num(inp.dataset[f]) : null;
+    return p !== null ? p : num(d.el.dataset[f]);
+  }
   function priceOf(key) {
-    const { d, opt } = parse(key);
-    if (opt) {
-      const inp = $$('input[type="radio"]', d.el).find(x => x.value === opt);
-      const p = inp ? num(inp.dataset.price) : null;
-      if (p !== null) return p;
-    }
-    return d.price;
+    const p = unitPrice(key), l = parse(key);
+    return p === null ? null : l.unit === "tray" ? p * l.people : p;
   }
 
   function imgOf(key) {
     const { d, opt } = parse(key);
     if (opt) {
-      const inp = $$('input[type="radio"]', d.el).find(x => x.value === opt);
+      const inp = choices(d).find(x => x.value === opt);
       if (inp && inp.dataset.img) return inp.dataset.img;
     }
     return d.el.dataset.img || "";
@@ -795,7 +859,7 @@ body.review-open{overflow:hidden}
     let total = 0, allPriced = keys.length > 0;
     keys.forEach(key => {
       const { d, opt } = parse(key), q = cart[key], p = priceOf(key);
-      let line = "• " + d.name + (opt ? " (" + opt + ")" : "") + " — " + UNITS[d.unit].say(q);
+      let line = "• " + d.name + (opt ? " (" + opt + ")" : "") + " — " + say(key);
       if (p === null) allPriced = false; else { total += p * q; line += " — " + money(p * q); }
       L.push(line);
     });
@@ -826,18 +890,19 @@ body.review-open{overflow:hidden}
     const keys = Object.keys(cart);
     let total = 0, allPriced = keys.length > 0;
     keys.forEach(key => {
-      const { d, opt } = parse(key), q = cart[key], u = UNITS[d.unit], p = priceOf(key);
+      const { d, opt, unit, people } = parse(key), q = cart[key], u = UNITS[unit], p = priceOf(key);
+      const detail = [opt, unit === "tray" ? "صدر لـ " + people + " أشخاص" : unit === "single" ? "وجبة فردية" : ""].filter(Boolean).join(" · ");
       const li = document.createElement("li");
       const th = document.createElement("img"); th.className = "l-img"; th.src = imgOf(key); th.alt = ""; th.width = 44; th.height = 44;
       li.appendChild(th);
       const name = document.createElement("div"); name.className = "l-name"; name.textContent = d.name;
-      if (opt) { const s = document.createElement("small"); s.textContent = opt; name.appendChild(s); }
+      if (detail) { const s = document.createElement("small"); s.textContent = detail; name.appendChild(s); }
       const step = document.createElement("div"); step.className = "step";
       const out = document.createElement("output"); out.textContent = q;
       const lab = document.createElement("span"); lab.className = "u"; lab.textContent = u.label(q);
-      step.appendChild(stepBtn("+", "inc", key, "زِد كمية " + d.name));
+      step.appendChild(stepBtn("+", "inc", key, "زِد كمية " + d.name + " " + detail));
       step.appendChild(out); step.appendChild(lab);
-      step.appendChild(stepBtn("−", "dec", key, (q <= u.step ? "احذف " : "أنقص كمية ") + d.name));
+      step.appendChild(stepBtn("−", "dec", key, (q <= u.step ? "احذف " : "أنقص كمية ") + d.name + " " + detail));
       li.appendChild(name); li.appendChild(step);
       if (p === null) allPriced = false;
       else { total += p * q; const pr = document.createElement("div"); pr.className = "l-price"; pr.textContent = money(p * q); li.appendChild(pr); }
@@ -849,20 +914,24 @@ body.review-open{overflow:hidden}
     return keys.length;
   }
   function updateHow(d) {
-    const o = $('input[type="radio"]:checked', d.el), u = UNITS[d.unit];
-    const p = priceOf(d.id + "|" + (o ? o.value : ""));
+    const key = keyOf(d), u = UNITS[parse(key).unit], p = unitPrice(key);
     $(".how", d.el).textContent = p === null ? u.how : money(p) + " " + u.per;
+    if (d.unit !== "mansaf") return;
+    $(".ppl", d.el).hidden = parse(key).unit !== "tray";
+    $(".ppl output", d.el).textContent = d.people + " أشخاص";
+    $('[data-ppl="1"]', d.el).disabled = d.people >= PEOPLE.max;
+    $('[data-ppl="-1"]', d.el).disabled = d.people <= PEOPLE.min;
   }
   function refresh(keepMessage) {
     const n = renderLines();
     els.count.textContent = n; els.barCount.textContent = n;
     document.body.classList.toggle("has-items", n > 0);
     Object.values(dishes).forEach(d => {
-      let q = 0;
-      Object.keys(cart).forEach(k => { if (parse(k).d === d) q = round1(q + cart[k]); });
-      const pill = $(".incart", d.el);
-      pill.hidden = q === 0;
-      pill.textContent = q ? "في سفرتك: " + UNITS[d.unit].say(q) : "";
+      const sum = {};
+      Object.keys(cart).forEach(k => { const l = parse(k); if (l.d === d) sum[l.unit] = round1((sum[l.unit] || 0) + cart[k]); });
+      const pill = $(".incart", d.el), parts = Object.keys(sum).map(u => u === "tray" ? trays(sum[u]) : UNITS[u].say(sum[u]));
+      pill.hidden = !parts.length;
+      pill.textContent = parts.length ? "في سفرتك: " + parts.join(" و") : "";
     });
     if (!keepMessage) refreshLink();
     store.set(CONFIG.cartKey, cart);
@@ -874,13 +943,18 @@ body.review-open{overflow:hidden}
 
   /* ---------- Menu: add a dish ---------- */
   $("#menu").addEventListener("click", e => {
+    const ppl = e.target.closest("[data-ppl]");
+    if (ppl) {                                              // how many people the next tray is for
+      const t = dishes[ppl.closest(".dish").dataset.id];
+      t.people = Math.min(PEOPLE.max, Math.max(PEOPLE.min, t.people + Number(ppl.dataset.ppl)));
+      updateHow(t); els.live.textContent = t.people + " أشخاص";
+      return;
+    }
     const b = e.target.closest(".add"); if (!b) return;
-    const el = b.closest(".dish"), d = dishes[el.dataset.id];
-    const o = $('input[type="radio"]:checked', el);
-    const key = d.id + "|" + (o ? o.value : "");
-    cart[key] = round1((cart[key] || 0) + UNITS[d.unit].step);
+    const d = dishes[b.closest(".dish").dataset.id], key = keyOf(d), l = parse(key);
+    cart[key] = round1((cart[key] || 0) + UNITS[l.unit].step);
     clearMsgs(); refresh(); bump();
-    els.live.textContent = "أُضيف " + d.name + (o ? " (" + o.value + ")" : "") + " إلى سفرتك";
+    els.live.textContent = "أُضيف " + d.name + (l.opt ? " (" + l.opt + ")" : "") + " إلى سفرتك: " + say(key);
   });
   $("#menu").addEventListener("change", e => {
     const el = e.target.closest(".dish");
@@ -896,7 +970,7 @@ body.review-open{overflow:hidden}
   /* ---------- Ticket: change quantities ---------- */
   els.lines.addEventListener("click", e => {
     const b = e.target.closest("button[data-act]"); if (!b) return;
-    const key = b.dataset.key, act = b.dataset.act, st = UNITS[parse(key).d.unit].step;
+    const key = b.dataset.key, act = b.dataset.act, st = UNITS[parse(key).unit].step;
     const q = round1((cart[key] || 0) + (act === "inc" ? st : -st));
     if (q <= 0) delete cart[key]; else cart[key] = q;
     clearMsgs(); refresh();
@@ -928,22 +1002,34 @@ body.review-open{overflow:hidden}
     if (f.mode !== "pickup" && !f.address) return ["اكتب عنوان التوصيل، أو اختر «استلام من المطعم».", fields.address];
     return null;
   }
-  /* which trays or plates a quantity needs: [{cm, part}] */
-  function vesselsFor(unit, q) {
-    const t = SERVING[unit].tiers, max = t[t.length - 1][1], st = UNITS[unit].step;
-    const n = Math.max(1, Math.ceil(q / max - 1e-9));
-    const units = Math.round(q / st), per = Math.floor(units / n), extra = units % n, out = [];
-    for (let i = 0; i < n; i++) {
-      const part = round1((per + (i < extra ? 1 : 0)) * st);
-      if (part <= 0) continue;
-      out.push({ cm: (t.find(x => x[1] >= part - 1e-9) || t[t.length - 1])[0], part });
+  /* every tray and plate of one cart line: [{cm, pieces}]. Two trays ordered are two trays on the table. */
+  function vesselsFor(key) {
+    const { d, unit, people } = parse(key), q = cart[key], out = [];
+    if (unit === "kg") {
+      for (let i = 0; i < Math.floor(q); i++) out.push({ cm: SERVING.kg });
+      if (q % 1) out.push({ cm: SERVING.halfKg });
+    } else if (unit === "piece") {
+      const per = num(d.el.dataset.plate) || 6;
+      for (let left = q; left > 0; left -= per) out.push({ cm: SERVING.piece, pieces: Math.min(left, per), per });
+    } else {
+      const cm = unit === "tray" ? SERVING.tray.find(t => people <= t[0])[1] : SERVING[unit];
+      for (let i = 0; i < q; i++) out.push({ cm });
     }
     return out;
   }
-  function vesselText(unit, vs) {
-    const name = SERVING[unit].name;
-    if (vs.every(v => v.cm === vs[0].cm)) return (vs.length > 1 ? vs.length + " × " : "") + name + " " + vs[0].cm + " سم";
-    return vs.map(v => name + " " + v.cm + " سم").join(" + ");
+  function vesselText(key, vs) {
+    const { unit } = parse(key), n = vs.length, sizes = vs.map(v => v.cm).filter((c, i, a) => a.indexOf(c) === i);
+    const spread = (unit === "kg" || unit === "piece") && n > 1
+      ? " · على " + (n === 2 ? "صحنين" : n + (few(n) ? " صحون" : " صحناً")) : "";
+    return say(key) + spread + " · قطر " + (unit === "tray" ? "الصدر " : "الصحن ") + sizes.join(" و") + " سم";
+  }
+  /* a plate with fewer pieces than its picture: show only that many pieces of the picture, plus the rim and the lemon */
+  function pieceMask({ v, from, spots }) {
+    const pieces = spots
+      ? spots.split(",").slice(0, v.pieces).map(c => "radial-gradient(17.5% 17.5% at " + c.trim().replace(" ", "% ") + "%,#000 94%,#0000)").join(",")
+      : "conic-gradient(from " + from + "deg,#000 " + (v.pieces / v.per * 360) + "deg,#0000 0)";
+    return pieces + "," +
+      "radial-gradient(closest-side,#000 10.5%,#0000 11% 78%,#000 79%)";
   }
   /* rows of circles on a table of the wanted shape; all numbers are centimetres */
   function layoutTable(items, aspect) {
@@ -986,18 +1072,27 @@ body.review-open{overflow:hidden}
     const table = $("#table"), legend = $("#legend"), who = $("#who");
     table.textContent = ""; legend.textContent = ""; who.textContent = "";
     const items = [];
-    Object.keys(cart).forEach((key, k) => {
-      const { d, opt } = parse(key), q = cart[key], vs = vesselsFor(d.unit, q), src = imgOf(key);
+    table.classList.remove("pick");
+    Object.keys(cart).forEach(key => {
+      const { d, opt } = parse(key), vs = vesselsFor(key), src = imgOf(key);
       const label = d.name + (opt ? " (" + opt + ")" : "");
-      vs.forEach(v => items.push({ cm: v.cm, src, n: k + 1, label }));
-      const li = mk("li"), im = mk("img"), tx = mk("div");
+      vs.forEach(v => items.push({ cm: v.cm, v, key, src, label, name: d.name, from: num(d.el.dataset.from), spots: d.el.dataset.spots }));
+      const li = mk("li"), b = mk("button"), im = mk("img"), tx = mk("div");
+      b.type = "button"; b.setAttribute("aria-pressed", "false");
       im.src = src; im.alt = ""; im.width = 44; im.height = 44;
       tx.appendChild(mk("strong", "", label));
-      tx.appendChild(mk("small", "", vesselText(d.unit, vs) + " · " + UNITS[d.unit].say(q)));
-      li.appendChild(mk("span", "num", k + 1)); li.appendChild(im); li.appendChild(tx); legend.appendChild(li);
+      tx.appendChild(mk("small", "", vesselText(key, vs)));
+      b.addEventListener("click", () => {                   // light up this dish on the table
+        const on = b.getAttribute("aria-pressed") !== "true";
+        $$("button", legend).forEach(x => x.setAttribute("aria-pressed", String(x === b && on)));
+        table.classList.toggle("pick", on);
+        $$(".ves", table).forEach(f => f.classList.toggle("on", on && f.dataset.key === key));
+      });
+      b.appendChild(im); b.appendChild(tx); li.appendChild(b); legend.appendChild(li);
     });
     items.push({ cm: 44, ref: true });                      // the comparison plate with fork and spoon
     const L = layoutTable(items, window.matchMedia("(max-width: 640px)").matches ? 0.82 : 1.45);
+    L.H *= 1.07;                                            // room for the scale bar under the last row
     table.style.aspectRatio = (L.W / L.H).toFixed(4);
     const pc = (v, of) => (v / of * 100).toFixed(3) + "%";
     items.forEach((it, i) => {
@@ -1008,12 +1103,18 @@ body.review-open{overflow:hidden}
         table.appendChild(r); return;
       }
       const f = mk("figure", "ves"), im = mk("img");
-      im.src = it.src; im.alt = it.label;
-      f.style.cssText = "left:" + pc(p.x - it.cm / 2, L.W) + ";top:" + pc(p.y - it.cm / 2, L.H) + ";width:" + pc(it.cm, L.W) + ";animation-delay:" + (i * 70) + "ms";
-      f.appendChild(im); f.appendChild(mk("span", "num", it.n)); table.appendChild(f);
+      im.src = it.src; im.alt = it.label; f.dataset.key = it.key;
+      f.style.cssText = "left:" + pc(p.x - it.cm / 2, L.W) + ";top:" + pc(p.y - it.cm / 2, L.H) + ";width:" + pc(it.cm, L.W) +
+        ";animation-delay:" + Math.round(i * Math.min(70, 900 / items.length)) + "ms";
+      if ((it.spots || it.from !== null) && it.v.pieces < it.v.per) {
+        const plate = mk("div", "plate"), m = pieceMask(it);
+        im.style.webkitMaskImage = m; im.style.maskImage = m;
+        plate.appendChild(im); f.appendChild(plate);
+      } else f.appendChild(im);
+      f.appendChild(mk("span", "tag", it.name)); table.appendChild(f);
     });
     const sc = mk("div", "scale"); sc.style.width = pc(50, L.W); sc.appendChild(mk("span", "", "50 سم")); table.appendChild(sc);
-    $("#tableNote").textContent = "الطاولة في الرسم " + Math.round(L.W) + " × " + Math.round(L.H) + " سم. الصحن الأبيض مع الشوكة والملعقة للمقارنة: صحن طعام عادي قطره " + REF_PLATE_CM + " سم.";
+    $("#tableNote").textContent = "الطاولة في الرسم " + Math.round(L.W) + " × " + Math.round(L.H) + " سم. الصحن الأبيض مع الشوكة والملعقة للمقارنة: صحن طعام عادي قطره " + REF_PLATE_CM + " سم. اضغط على صنف في القائمة ليظهر وحده على الطاولة.";
     $("#rvTotal").textContent = els.total.textContent;
     const f = formData();
     [["الاسم", f.name], ["الاستلام", f.mode === "pickup" ? "استلام من المطعم" : "توصيل"], ["العنوان", f.mode !== "pickup" ? f.address : ""], ["الموعد", f.when], ["ملاحظات", f.notes]]

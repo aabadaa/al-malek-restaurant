@@ -9,8 +9,8 @@ in the visitor's browser.
 
 1. **Menu** – each dish has a picture. Dishes with a لحم / دجاج choice switch picture with the choice.
 2. **Cart (سفرتك)** – quantities, name, delivery or pickup, address, notes. Saved in `localStorage`.
-3. **Table view** – before sending, the order is drawn from above on a table. Tray and plate
-   diameters follow the quantity, next to a normal dinner plate and a 50 cm scale bar.
+3. **Table view** – before sending, the order is drawn from above on a table, with one
+   tray or plate for each one ordered, next to a normal dinner plate and a 50 cm scale bar.
 4. **Send** – a `https://wa.me/<number>?text=<order>` link opens WhatsApp with the order typed in. The cart is then
    cleared; the sent message stays on screen until that view is closed, in case WhatsApp did not open.
 
@@ -33,7 +33,6 @@ The page carries a visible draft note until these are settled.
   with real photos under the same names: square, shot from directly above, with the tray or
   plate filling the frame.
 - **Prices.** None are set, so the page says the restaurant confirms the price on WhatsApp.
-- **Units.** Selling by person, by kilo, by plate or by whole chicken is a guess.
 - **Tray and plate sizes.** The `SERVING` table in the script is a guess.
 
 ## Editing
@@ -44,12 +43,17 @@ Everything is in `index.html`.
 - **A dish:** one `<li class="dish">` block. Copy a block to add one.
   - `data-id` – unique ASCII id. Keep it stable; saved carts use it.
   - `data-name` – the name shown in the cart and written in the WhatsApp message.
-  - `data-unit` – `person`, `kg` (steps of 0.5), `plate` or `bird` (a whole chicken).
+  - `data-unit` – `mansaf` (a tray for 4 to 10 people, or a single takeaway plate), `kg` (steps of 0.5),
+    `piece` or `meal`.
   - `data-price` – a number per unit, or empty. Once every dish in a cart has a price, the
     total appears in the cart and in the message.
+  - `data-price-meal` – mansaf only: the price of a single plate. `data-price` is then per person on a tray.
+  - `data-plate` – `piece` only: how many pieces one plate holds in the table view.
+  - `data-from` – `piece` only: the angle where the first piece starts in the picture.
+    For round pieces use `data-spots` instead: the centre of each piece, in %. With a new photo, update or remove these.
   - `data-img` – the dish picture.
   - A choice (لحم / دجاج) is a radio input, and each may carry its own `data-price` and `data-img`.
-- **Serving sizes:** `SERVING` in the script. Each tier is `[diameter in cm, largest quantity it holds]`.
+- **Serving sizes:** `SERVING` in the script holds the diameters in cm. `PEOPLE` holds the smallest and largest tray.
 - **Draft notes:** search for `DRAFT NOTE` and delete those two elements when the content is confirmed.
 
 ## Regenerating the stand-in pictures
