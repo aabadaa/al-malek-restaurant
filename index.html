@@ -117,7 +117,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
 .cat-note{margin:0;color:var(--dim);font-size:.92rem}
 .dishes{list-style:none;margin:8px 0 0;padding:0}
 .dish{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
-.d-img{width:92px;height:92px;border-radius:50%;object-fit:cover;background:var(--wine-2);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.d-img{width:108px;height:108px;border-radius:50%;object-fit:cover;background:var(--wine-2);box-shadow:0 6px 16px rgba(0,0,0,.5)}
 .d-img.swap{animation:swap .4s ease}
 @keyframes swap{from{opacity:.15;transform:scale(.86) rotate(-14deg)}}
 .d-line{display:flex;align-items:baseline;gap:10px}
@@ -208,7 +208,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
 }
 @media (max-width:560px){
   .dish{column-gap:12px}
-  .d-img{width:64px;height:64px}
+  .d-img{width:80px;height:80px}
   .d-line{flex-wrap:wrap;gap:0 10px}
   .d-line .dots{display:none}
   .d-line .how{flex-basis:100%}
@@ -234,7 +234,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
       <h2>القائمة</h2>
       <p>اضغط «أضف» بجانب الصنف، ثم عدّل الكمية في سفرتك. قبل الإرسال ترى أطباقك على الطاولة بحجمها. السعر يؤكّده المطعم في محادثة واتساب.</p>
       <!-- DRAFT NOTE: delete this paragraph once the restaurant confirms sizes and prices. -->
-      <p class="draft">مسودة للمراجعة: أسماء الأصناف من قائمة المطعم. الصور توضيحية مرسومة بالحاسوب، والتاج يعني أن صورة الصنف لم تجهز بعد. مقاسات الصدور والصحون والأسعار بانتظار تأكيد المطعم.</p>
+      <p class="draft">مسودة للمراجعة: أسماء الأصناف من قائمة المطعم. الصور توضيحية لأصناف مشابهة إلى أن تصل صور أطباق المطعم. مقاسات الصدور والصحون والأسعار بانتظار تأكيد المطعم.</p>
     </div>
 
     <nav class="cats" aria-label="أقسام القائمة">
@@ -255,11 +255,12 @@ a{color:inherit} button,input,select,textarea{font:inherit}
         data-price  a number per unit, or leave empty to show "price confirmed on WhatsApp"
         data-price-meal  mansaf only: the price of one single plate (data-price is then per person on a tray)
         data-plate  piece only: how many pieces one plate holds on the table view
+        data-table-img  piece only: a picture for the table view, where each piece can be shown or hidden
         data-from   piece only: the angle where the first piece starts in the picture, so a plate can show fewer pieces
         data-spots  piece only, for round pieces: the centre of each piece in the picture, in % (instead of data-from)
         data-img    the dish picture: a square, top-down photo where the tray or plate fills the frame
       A dish with choices (لحم / دجاج) has radio inputs; each radio may carry its own data-price and data-img.
-      A dish without a picture yet uses img/dishes/soon.svg.
+      The photos are freely licensed stand-ins: keep credits.html in step with them.
       To use real photos, replace the files in img/dishes/ and keep the same file names.
     -->
     <section class="cat" id="manasef">
@@ -277,35 +278,35 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kabsa" data-name="كبسة" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="كبسة" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="kabsa" data-name="كبسة" data-unit="mansaf" data-price="" data-img="img/dishes/kabsa-lamb.jpg">
+          <img class="d-img" src="img/dishes/kabsa-lamb.jpg" alt="كبسة" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبسة</h4><span class="dots"></span><span class="how">بالشخص</span></div>
             <div class="opts" role="radiogroup" aria-label="كبسة: لحم أو دجاج">
-              <label><input type="radio" id="o-kabsa-lahm" data-img="img/dishes/soon.svg" name="o-kabsa" value="لحم" data-price="" checked><span>لحم</span></label>
-              <label><input type="radio" id="o-kabsa-djaj" data-img="img/dishes/kabsa.jpg" name="o-kabsa" value="دجاج" data-price=""><span>دجاج</span></label>
+              <label><input type="radio" id="o-kabsa-lahm" data-img="img/dishes/kabsa-lamb.jpg" name="o-kabsa" value="لحم" data-price="" checked><span>لحم</span></label>
+              <label><input type="radio" id="o-kabsa-djaj" data-img="img/dishes/kabsa-chicken.jpg" name="o-kabsa" value="دجاج" data-price=""><span>دجاج</span></label>
             </div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="biryani" data-name="برياني" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="برياني" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="biryani" data-name="برياني" data-unit="mansaf" data-price="" data-img="img/dishes/biryani-lamb.jpg">
+          <img class="d-img" src="img/dishes/biryani-lamb.jpg" alt="برياني" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>برياني</h4><span class="dots"></span><span class="how">بالشخص</span></div>
             <div class="opts" role="radiogroup" aria-label="برياني: لحم أو دجاج">
-              <label><input type="radio" id="o-biryani-lahm" data-img="img/dishes/soon.svg" name="o-biryani" value="لحم" data-price="" checked><span>لحم</span></label>
-              <label><input type="radio" id="o-biryani-djaj" data-img="img/dishes/soon.svg" name="o-biryani" value="دجاج" data-price=""><span>دجاج</span></label>
+              <label><input type="radio" id="o-biryani-lahm" data-img="img/dishes/biryani-lamb.jpg" name="o-biryani" value="لحم" data-price="" checked><span>لحم</span></label>
+              <label><input type="radio" id="o-biryani-djaj" data-img="img/dishes/biryani-chicken.jpg" name="o-biryani" value="دجاج" data-price=""><span>دجاج</span></label>
             </div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="mandi" data-name="مندي" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="مندي" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="mandi" data-name="مندي" data-unit="mansaf" data-price="" data-img="img/dishes/mandi-lamb.jpg">
+          <img class="d-img" src="img/dishes/mandi-lamb.jpg" alt="مندي" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>مندي</h4><span class="dots"></span><span class="how">بالشخص</span></div>
             <div class="opts" role="radiogroup" aria-label="مندي: لحم أو دجاج">
-              <label><input type="radio" id="o-mandi-lahm" data-img="img/dishes/soon.svg" name="o-mandi" value="لحم" data-price="" checked><span>لحم</span></label>
-              <label><input type="radio" id="o-mandi-djaj" data-img="img/dishes/mandi.jpg" name="o-mandi" value="دجاج" data-price=""><span>دجاج</span></label>
+              <label><input type="radio" id="o-mandi-lahm" data-img="img/dishes/mandi-lamb.jpg" name="o-mandi" value="لحم" data-price="" checked><span>لحم</span></label>
+              <label><input type="radio" id="o-mandi-djaj" data-img="img/dishes/mandi-chicken.jpg" name="o-mandi" value="دجاج" data-price=""><span>دجاج</span></label>
             </div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
@@ -321,13 +322,13 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kabsa-saudi" data-name="كبسة سعودي" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="كبسة سعودي" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="kabsa-saudi" data-name="كبسة سعودي" data-unit="mansaf" data-price="" data-img="img/dishes/kabsa-lamb.jpg">
+          <img class="d-img" src="img/dishes/kabsa-lamb.jpg" alt="كبسة سعودي" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبسة سعودي</h4><span class="dots"></span><span class="how">بالشخص</span></div>
             <div class="opts" role="radiogroup" aria-label="كبسة سعودي: لحم أو دجاج">
-              <label><input type="radio" id="o-kabsa-saudi-lahm" data-img="img/dishes/soon.svg" name="o-kabsa-saudi" value="لحم" data-price="" checked><span>لحم</span></label>
-              <label><input type="radio" id="o-kabsa-saudi-djaj" data-img="img/dishes/kabsa.jpg" name="o-kabsa-saudi" value="دجاج" data-price=""><span>دجاج</span></label>
+              <label><input type="radio" id="o-kabsa-saudi-lahm" data-img="img/dishes/kabsa-lamb.jpg" name="o-kabsa-saudi" value="لحم" data-price="" checked><span>لحم</span></label>
+              <label><input type="radio" id="o-kabsa-saudi-djaj" data-img="img/dishes/kabsa-saudi-chicken.jpg" name="o-kabsa-saudi" value="دجاج" data-price=""><span>دجاج</span></label>
             </div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
@@ -343,46 +344,46 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="madhbi" data-name="مظبي عماني" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="مظبي عماني" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="madhbi" data-name="مظبي عماني" data-unit="mansaf" data-price="" data-img="img/dishes/madhbi-lamb.jpg">
+          <img class="d-img" src="img/dishes/madhbi-lamb.jpg" alt="مظبي عماني" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>مظبي عماني</h4><span class="dots"></span><span class="how">بالشخص</span></div>
             <div class="opts" role="radiogroup" aria-label="مظبي عماني: لحم أو دجاج">
-              <label><input type="radio" id="o-madhbi-lahm" data-img="img/dishes/soon.svg" name="o-madhbi" value="لحم" data-price="" checked><span>لحم</span></label>
-              <label><input type="radio" id="o-madhbi-djaj" data-img="img/dishes/soon.svg" name="o-madhbi" value="دجاج" data-price=""><span>دجاج</span></label>
+              <label><input type="radio" id="o-madhbi-lahm" data-img="img/dishes/madhbi-lamb.jpg" name="o-madhbi" value="لحم" data-price="" checked><span>لحم</span></label>
+              <label><input type="radio" id="o-madhbi-djaj" data-img="img/dishes/madhbi-chicken.jpg" name="o-madhbi" value="دجاج" data-price=""><span>دجاج</span></label>
             </div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="zurbian" data-name="زريبيان يمني" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="زريبيان يمني" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="zurbian" data-name="زريبيان يمني" data-unit="mansaf" data-price="" data-img="img/dishes/zurbian-lamb.jpg">
+          <img class="d-img" src="img/dishes/zurbian-lamb.jpg" alt="زريبيان يمني" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>زريبيان يمني</h4><span class="dots"></span><span class="how">بالشخص</span></div>
             <div class="opts" role="radiogroup" aria-label="زريبيان يمني: لحم أو دجاج">
-              <label><input type="radio" id="o-zurbian-lahm" data-img="img/dishes/soon.svg" name="o-zurbian" value="لحم" data-price="" checked><span>لحم</span></label>
-              <label><input type="radio" id="o-zurbian-djaj" data-img="img/dishes/soon.svg" name="o-zurbian" value="دجاج" data-price=""><span>دجاج</span></label>
+              <label><input type="radio" id="o-zurbian-lahm" data-img="img/dishes/zurbian-lamb.jpg" name="o-zurbian" value="لحم" data-price="" checked><span>لحم</span></label>
+              <label><input type="radio" id="o-zurbian-djaj" data-img="img/dishes/zurbian-chicken.jpg" name="o-zurbian" value="دجاج" data-price=""><span>دجاج</span></label>
             </div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="madghout" data-name="مضغوط" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="مضغوط" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="madghout" data-name="مضغوط" data-unit="mansaf" data-price="" data-img="img/dishes/madghout-lamb.jpg">
+          <img class="d-img" src="img/dishes/madghout-lamb.jpg" alt="مضغوط" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>مضغوط</h4><span class="dots"></span><span class="how">بالشخص</span></div>
             <div class="opts" role="radiogroup" aria-label="مضغوط: لحم أو دجاج">
-              <label><input type="radio" id="o-madghout-lahm" data-img="img/dishes/soon.svg" name="o-madghout" value="لحم" data-price="" checked><span>لحم</span></label>
-              <label><input type="radio" id="o-madghout-djaj" data-img="img/dishes/soon.svg" name="o-madghout" value="دجاج" data-price=""><span>دجاج</span></label>
+              <label><input type="radio" id="o-madghout-lahm" data-img="img/dishes/madghout-lamb.jpg" name="o-madghout" value="لحم" data-price="" checked><span>لحم</span></label>
+              <label><input type="radio" id="o-madghout-djaj" data-img="img/dishes/madghout-chicken.jpg" name="o-madghout" value="دجاج" data-price=""><span>دجاج</span></label>
             </div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="mansaf-indian" data-name="منسف هندي" data-unit="mansaf" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="منسف هندي" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="mansaf-indian" data-name="منسف هندي" data-unit="mansaf" data-price="" data-img="img/dishes/mansaf-indian-lamb.jpg">
+          <img class="d-img" src="img/dishes/mansaf-indian-lamb.jpg" alt="منسف هندي" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>منسف هندي</h4><span class="dots"></span><span class="how">بالشخص</span></div>
             <div class="opts" role="radiogroup" aria-label="منسف هندي: لحم أو دجاج">
-              <label><input type="radio" id="o-mansaf-indian-lahm" data-img="img/dishes/soon.svg" name="o-mansaf-indian" value="لحم" data-price="" checked><span>لحم</span></label>
-              <label><input type="radio" id="o-mansaf-indian-djaj" data-img="img/dishes/soon.svg" name="o-mansaf-indian" value="دجاج" data-price=""><span>دجاج</span></label>
+              <label><input type="radio" id="o-mansaf-indian-lahm" data-img="img/dishes/mansaf-indian-lamb.jpg" name="o-mansaf-indian" value="لحم" data-price="" checked><span>لحم</span></label>
+              <label><input type="radio" id="o-mansaf-indian-djaj" data-img="img/dishes/mansaf-indian-chicken.jpg" name="o-mansaf-indian" value="دجاج" data-price=""><span>دجاج</span></label>
             </div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
@@ -393,50 +394,50 @@ a{color:inherit} button,input,select,textarea{font:inherit}
     <section class="cat" id="kibbeh">
       <h3>الكبة</h3>
       <ul class="dishes">
-        <li class="dish" data-id="kibbeh-fried" data-name="كبة مقلية" data-unit="piece" data-plate="6" data-from="71.5" data-price="" data-img="img/dishes/kibbeh.jpg">
-          <img class="d-img" src="img/dishes/kibbeh.jpg" alt="كبة مقلية" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="kibbeh-fried" data-name="كبة مقلية" data-unit="piece" data-table-img="img/dishes/kibbeh-fried-pieces.jpg" data-plate="6" data-from="71.5" data-price="" data-img="img/dishes/kibbeh-fried.jpg">
+          <img class="d-img" src="img/dishes/kibbeh-fried.jpg" alt="كبة مقلية" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبة مقلية</h4><span class="dots"></span><span class="how">بالحبة</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kibbeh-grilled" data-name="كبة مشوية" data-unit="piece" data-plate="4" data-spots="66.2 33.8,34.7 34.6,34.2 65.4,66.6 66" data-price="" data-img="img/dishes/kibbeh-grilled.jpg">
+        <li class="dish" data-id="kibbeh-grilled" data-name="كبة مشوية" data-unit="piece" data-table-img="img/dishes/kibbeh-grilled-pieces.jpg" data-plate="4" data-spots="66.2 33.8,34.7 34.6,34.2 65.4,66.6 66" data-price="" data-img="img/dishes/kibbeh-grilled.jpg">
           <img class="d-img" src="img/dishes/kibbeh-grilled.jpg" alt="كبة مشوية" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبة مشوية</h4><span class="dots"></span><span class="how">بالحبة</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kibbeh-labanieh" data-name="كبة لبنية" data-unit="piece" data-plate="6" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="كبة لبنية" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="kibbeh-labanieh" data-name="كبة لبنية" data-unit="piece" data-plate="6" data-price="" data-img="img/dishes/kibbeh-labanieh.jpg">
+          <img class="d-img" src="img/dishes/kibbeh-labanieh.jpg" alt="كبة لبنية" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبة لبنية</h4><span class="dots"></span><span class="how">بالحبة</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kibbeh-mabroumeh" data-name="كبة مبرومة" data-unit="meal" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="كبة مبرومة" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="kibbeh-mabroumeh" data-name="كبة مبرومة" data-unit="meal" data-price="" data-img="img/dishes/kibbeh-mabroumeh.jpg">
+          <img class="d-img" src="img/dishes/kibbeh-mabroumeh.jpg" alt="كبة مبرومة" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبة مبرومة</h4><span class="dots"></span><span class="how">بالوجبة</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kibbeh-tray" data-name="كبة بالصينية" data-unit="meal" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="كبة بالصينية" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="kibbeh-tray" data-name="كبة بالصينية" data-unit="meal" data-price="" data-img="img/dishes/kibbeh-tray.jpg">
+          <img class="d-img" src="img/dishes/kibbeh-tray.jpg" alt="كبة بالصينية" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبة بالصينية</h4><span class="dots"></span><span class="how">بالوجبة</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kibbeh-saj" data-name="كبة صاجية" data-unit="meal" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="كبة صاجية" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="kibbeh-saj" data-name="كبة صاجية" data-unit="meal" data-price="" data-img="img/dishes/kibbeh-saj.jpg">
+          <img class="d-img" src="img/dishes/kibbeh-saj.jpg" alt="كبة صاجية" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبة صاجية</h4><span class="dots"></span><span class="how">بالوجبة</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kibbeh-raw" data-name="كبة نية" data-unit="meal" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="كبة نية" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="kibbeh-raw" data-name="كبة نية" data-unit="meal" data-price="" data-img="img/dishes/kibbeh-raw.jpg">
+          <img class="d-img" src="img/dishes/kibbeh-raw.jpg" alt="كبة نية" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كبة نية</h4><span class="dots"></span><span class="how">بالوجبة</span></div>
           </div>
@@ -455,57 +456,57 @@ a{color:inherit} button,input,select,textarea{font:inherit}
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="shish-tawook" data-name="شيش طاووق" data-unit="kg" data-price="" data-img="img/dishes/shish.jpg">
-          <img class="d-img" src="img/dishes/shish.jpg" alt="شيش طاووق" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="shish-tawook" data-name="شيش طاووق" data-unit="kg" data-price="" data-img="img/dishes/shish-tawook.jpg">
+          <img class="d-img" src="img/dishes/shish-tawook.jpg" alt="شيش طاووق" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>شيش طاووق</h4><span class="dots"></span><span class="how">بالكيلو</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="shish-fakhd" data-name="شيش فخد" data-unit="kg" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="شيش فخد" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="shish-fakhd" data-name="شيش فخد" data-unit="kg" data-price="" data-img="img/dishes/shish-fakhd.jpg">
+          <img class="d-img" src="img/dishes/shish-fakhd.jpg" alt="شيش فخد" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>شيش فخد</h4><span class="dots"></span><span class="how">بالكيلو</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="wings" data-name="جوانح" data-unit="kg" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="جوانح" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="wings" data-name="جوانح" data-unit="kg" data-price="" data-img="img/dishes/wings.jpg">
+          <img class="d-img" src="img/dishes/wings.jpg" alt="جوانح" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>جوانح</h4><span class="dots"></span><span class="how">بالكيلو</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="grilled-chicken" data-name="فروج مشوي" data-unit="bird" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="فروج مشوي" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="grilled-chicken" data-name="فروج مشوي" data-unit="bird" data-price="" data-img="img/dishes/grilled-chicken.jpg">
+          <img class="d-img" src="img/dishes/grilled-chicken.jpg" alt="فروج مشوي" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>فروج مشوي</h4><span class="dots"></span><span class="how">بالفروج</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="charcoal-chicken" data-name="على الفحم" data-unit="bird" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="على الفحم" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="charcoal-chicken" data-name="على الفحم" data-unit="bird" data-price="" data-img="img/dishes/charcoal-chicken.jpg">
+          <img class="d-img" src="img/dishes/charcoal-chicken.jpg" alt="على الفحم" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>على الفحم</h4><span class="dots"></span><span class="how">بالفروج</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="meat-tray" data-name="لحمة بالصينية" data-unit="kg" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="لحمة بالصينية" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="meat-tray" data-name="لحمة بالصينية" data-unit="kg" data-price="" data-img="img/dishes/meat-tray.jpg">
+          <img class="d-img" src="img/dishes/meat-tray.jpg" alt="لحمة بالصينية" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>لحمة بالصينية</h4><span class="dots"></span><span class="how">بالكيلو</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="marinya" data-name="مارينيا" data-unit="kg" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="مارينيا" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="marinya" data-name="مارينيا" data-unit="kg" data-price="" data-img="img/dishes/marinya.jpg">
+          <img class="d-img" src="img/dishes/marinya.jpg" alt="مارينيا" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>مارينيا</h4><span class="dots"></span><span class="how">بالكيلو</span></div>
           </div>
           <div class="d-act"><button class="add" type="button">أضف +</button><span class="incart" hidden></span></div>
         </li>
-        <li class="dish" data-id="kebab-indian" data-name="كباب هندي" data-unit="kg" data-price="" data-img="img/dishes/soon.svg">
-          <img class="d-img" src="img/dishes/soon.svg" alt="كباب هندي" width="92" height="92" loading="lazy">
+        <li class="dish" data-id="kebab-indian" data-name="كباب هندي" data-unit="kg" data-price="" data-img="img/dishes/kebab-indian.jpg">
+          <img class="d-img" src="img/dishes/kebab-indian.jpg" alt="كباب هندي" width="92" height="92" loading="lazy">
           <div>
             <div class="d-line"><h4>كباب هندي</h4><span class="dots"></span><span class="how">بالكيلو</span></div>
           </div>
@@ -626,7 +627,7 @@ a{color:inherit} button,input,select,textarea{font:inherit}
       <dd><a href="https://www.instagram.com/al_malek__restaurant_10" target="_blank" rel="noopener"><bdi dir="ltr">@al_malek__restaurant_10</bdi></a></dd>
     </dl>
   </div>
-  <p class="fine">الطلب من الموقع يفتح محادثة واتساب مع المطعم. لا يوجد دفع عبر الموقع.</p>
+  <p class="fine">الطلب من الموقع يفتح محادثة واتساب مع المطعم. لا يوجد دفع عبر الموقع. <a href="credits.html">مصادر الصور</a></p>
 </footer>
 
 <!-- ============ Review: the order on a table, then send ============ -->
@@ -1077,9 +1078,9 @@ body.review-open{overflow:hidden}
     const items = [];
     table.classList.remove("pick");
     Object.keys(cart).forEach(key => {
-      const { d, opt } = parse(key), vs = vesselsFor(key), src = imgOf(key);
+      const { d, opt } = parse(key), vs = vesselsFor(key), src = imgOf(key), tableSrc = d.el.dataset.tableImg || src;
       const label = d.name + (opt ? " (" + opt + ")" : "");
-      vs.forEach(v => items.push({ cm: v.cm, v, key, src, label, name: d.name, from: num(d.el.dataset.from), spots: d.el.dataset.spots }));
+      vs.forEach(v => items.push({ cm: v.cm, v, key, src: tableSrc, label, name: d.name, from: num(d.el.dataset.from), spots: d.el.dataset.spots }));
       const li = mk("li"), b = mk("button"), im = mk("img"), tx = mk("div");
       b.type = "button"; b.setAttribute("aria-pressed", "false");
       im.src = src; im.alt = ""; im.width = 44; im.height = 44;

@@ -22,16 +22,18 @@ in the visitor's browser.
 | `img/tray.jpg` | The spinning tray in the header |
 | `img/table.jpg` | The table surface in the table view |
 | `img/dishes/*.jpg` | One picture per dish and per meat / chicken choice |
-| `img/dishes/soon.svg` | Stand-in for a dish that has no picture yet |
+| `img/dishes/*-pieces.jpg` | Kibbeh for the table view, where each piece can be shown or hidden |
+| `credits.html` | Photo sources and licences. Update it when a photo changes |
 | `tools/` | Python scripts that generated the current stand-in pictures |
 
 ## Still to confirm with the restaurant
 
 The page carries a visible draft note until these are settled.
 
-- **Photos.** The pictures are computer-rendered stand-ins. Replace the files in `img/dishes/`
-  with real photos under the same names: square, shot from directly above, with the tray or
-  plate filling the frame.
+- **Photos.** The dish photos are freely licensed pictures of the same or a similar dish, not the
+  restaurant's own food. Replace the files in `img/dishes/` with real photos under the same names:
+  square, shot from directly above, with the tray or plate filling the frame. Then remove that photo
+  from `credits.html`.
 - **Prices.** None are set, so the page says the restaurant confirms the price on WhatsApp.
 - **Tray and plate sizes.** The `SERVING` table in the script is a guess.
 
@@ -62,8 +64,8 @@ Needs Python 3 with `numpy` and `opencv-python`.
 
 ```sh
 python3 tools/tray.py img/tray.jpg 960          # header tray
-python3 tools/dishes.py img/dishes 512          # all dishes (also writes a _sheet.jpg preview)
-python3 tools/dishes.py img/dishes 512 kebab    # only some, comma separated
+# name the dishes: without names it draws all of them over the photos
+python3 tools/dishes.py img/dishes 512 kibbeh-mabroumeh,kibbeh-fried-pieces,kibbeh-grilled-pieces
 python3 tools/table.py img/table.jpg            # table surface
 ```
 

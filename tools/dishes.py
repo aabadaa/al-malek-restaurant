@@ -296,6 +296,7 @@ def elong(L, W, hz, st, taper=None, curve=0.0, ridges=0, ridge_amp=0.0, rot=None
 
 KEBAB = dict(base=(108, 62, 34), light=(156, 100, 58), dark=(36, 20, 13), s1=10, s2=2.5, v1=.14, v2=.10, sc=9, ck=1.7, cb=-0.12, cr=0.22, cm=.78, rough=1.7, lm=.35)
 FRIED = dict(base=(134, 78, 36), light=(176, 116, 58), dark=(70, 36, 16), s1=12, s2=2.2, v1=.12, v2=.10, sc=12, ck=1.5, cb=-0.25, ce=0.5, cm=.6, rough=1.8, lm=.4)
+BAKED = dict(FRIED, base=(150, 92, 48), light=(190, 132, 74), dark=(86, 46, 22), cb=-0.35, ce=0.6)
 LEAF = dict(base=(66, 70, 30), light=(98, 100, 48), dark=(34, 38, 18), s1=12, s2=3, v1=.14, v2=.06, sc=10, ck=1.4, cb=-0.3, ce=0.35, cm=.55, rough=0.7, lm=.3, veins=(126, 128, 70))
 LEAF_OIL = dict(LEAF, base=(82, 82, 34), light=(122, 118, 54), veins=(146, 144, 80))
 DRUM = dict(base=(212, 146, 60), light=(240, 196, 112), dark=(130, 68, 22), s1=14, s2=4, v1=.12, v2=.06, sc=14, ck=1.6, cb=-0.2, cm=.6, rough=1.3, lm=.45)
@@ -605,6 +606,35 @@ def d_kibbeh():
     parsley(40, 440, 18, (6, 13))
 
 
+def pistachio(L=None):
+    """A chopped pistachio: mostly green, some with the purple skin."""
+    L = L or rng.uniform(20, 30)
+    col = [(134, 150, 52), (158, 168, 72), (112, 130, 44), (120, 78, 70)][rng.choice(4, p=[.4, .3, .2, .1])]
+    return nut(int(L) + 16, L, L * rng.uniform(.5, .72), 0.15, 9, col, False)
+
+
+def d_kibbeh_mabroumeh():
+    """Kibbeh rolled around pistachios, baked, then cut: whole rolls in the middle, slices around them."""
+    vessel_plate()
+    R_OUT = 352
+    for i in range(11):
+        a = i / 11 * TAU + rng.uniform(-.03, .03)
+        x, y = C + R_OUT * math.cos(a), C + R_OUT * math.sin(a)
+        L = rng.uniform(166, 178)
+        place(elong(L, L * rng.uniform(.94, 1.0), 46, BAKED, rot=rng.random() * TAU, prof="flat"), x, y, 0.34, 30, mat=3)
+        for k in range(34):                                  # the pistachio filling on the cut face
+            r, th = 46 * math.sqrt(rng.random()), rng.random() * TAU
+            place(pistachio(rng.uniform(20, 27)), x + r * math.cos(th), y + r * math.sin(th), 0.42, 44)
+    for i, oy in enumerate((-124, 0, 124)):
+        for k in (-1, 1):
+            L = rng.uniform(186, 198) if oy == 0 else rng.uniform(150, 160)
+            place(elong(L, rng.uniform(104, 112), 46, BAKED, taper=roll_taper, rot=rng.uniform(-.04, .04)), C + k * (L / 2 + 13), C + oy, 0.36, 30, mat=3)
+        for k in range(16):                                  # filling seen where each roll is cut
+            place(pistachio(rng.uniform(18, 24)), C + rng.uniform(-9, 9), C + oy + rng.uniform(-36, 36), 0.42, 44)
+    scatter(60, lambda: pistachio(rng.uniform(9, 16)), 440, 0.4, 44)
+    parsley(16, 440, 16, (5, 10))
+
+
 def d_yabraq():
     vessel_plate(); rolls(LEAF, 0.55)
 
@@ -619,8 +649,8 @@ def d_yalanji():
 DISHES = [("mansaf-lamb", d_mansaf_lamb, 11), ("mansaf-chicken", d_mansaf_chicken, 12), ("freekeh-chicken", d_freekeh_chicken, 13),
           ("freekeh-lamb", d_freekeh_lamb, 14), ("mandi", d_mandi, 15), ("kabsa", d_kabsa, 16), ("kabsa-orange", d_kabsa_orange, 17),
           ("bukhari-lamb", d_bukhari_lamb, 18), ("bukhari-chicken", d_bukhari_chicken, 19), ("mixed-grill", d_mixed_grill, 20),
-          ("kebab", d_kebab, 21), ("shish", d_shish, 22), ("kibbeh-grilled", d_kibbeh_grilled, 23), ("kibbeh", d_kibbeh, 24),
-          ("yabraq", d_yabraq, 25), ("yalanji", d_yalanji, 26)]
+          ("kebab", d_kebab, 21), ("shish", d_shish, 22), ("kibbeh-grilled-pieces", d_kibbeh_grilled, 23), ("kibbeh-fried-pieces", d_kibbeh, 24),
+          ("yabraq", d_yabraq, 25), ("yalanji", d_yalanji, 26), ("kibbeh-mabroumeh", d_kibbeh_mabroumeh, 27)]
 
 if __name__ == "__main__":
     os.makedirs(OUTDIR, exist_ok=True)
