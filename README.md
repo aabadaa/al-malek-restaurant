@@ -22,6 +22,7 @@ in the visitor's browser.
 | `img/tray.jpg` | The spinning tray in the header |
 | `img/table.jpg` | The table surface in the table view |
 | `img/dishes/*.jpg` | One picture per dish and per meat / chicken choice |
+| `img/dishes/soon.svg` | Stand-in for a dish that has no picture yet |
 | `tools/` | Python scripts that generated the current stand-in pictures |
 
 ## Still to confirm with the restaurant
@@ -32,7 +33,7 @@ The page carries a visible draft note until these are settled.
   with real photos under the same names: square, shot from directly above, with the tray or
   plate filling the frame.
 - **Prices.** None are set, so the page says the restaurant confirms the price on WhatsApp.
-- **Units.** Selling by person, by kilo or by plate is a guess.
+- **Units.** Selling by person, by kilo, by plate or by whole chicken is a guess.
 - **Tray and plate sizes.** The `SERVING` table in the script is a guess.
 
 ## Editing
@@ -43,7 +44,7 @@ Everything is in `index.html`.
 - **A dish:** one `<li class="dish">` block. Copy a block to add one.
   - `data-id` – unique ASCII id. Keep it stable; saved carts use it.
   - `data-name` – the name shown in the cart and written in the WhatsApp message.
-  - `data-unit` – `person`, `kg` (steps of 0.5) or `plate`.
+  - `data-unit` – `person`, `kg` (steps of 0.5), `plate` or `bird` (a whole chicken).
   - `data-price` – a number per unit, or empty. Once every dish in a cart has a price, the
     total appears in the cart and in the message.
   - `data-img` – the dish picture.
